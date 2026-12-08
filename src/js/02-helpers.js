@@ -2,6 +2,7 @@
 const $=s=>document.querySelector(s);
 const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const key=s=>String(s||"").replace(/[^A-Za-z]/g,"");
+function undoToast(m,fn){const t=$("#toast");t.innerHTML=`<span>${esc(m)}</span><button type="button" class="tundo">Undo</button>`;t.classList.add("show","act");const b=t.querySelector(".tundo");b.onclick=()=>{t.classList.remove("show","act");clearTimeout(toast.t);fn()};clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("show","act"),8000)}
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("show"),2400)}
 const L=n=>(S.config.lists&&S.config.lists[n])||[];
 const people=()=>((S.config.people&&S.config.people.people)||[]);

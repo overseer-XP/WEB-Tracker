@@ -108,7 +108,7 @@ document.addEventListener("click",e=>{
     const after=()=>{if(drawerCtx&&drawerCtx.kind==="sow"&&drawerCtx.id===id)openDrawer("sow",id,null,true)};
     if(act==="ns-del"){confirmBox(`Remove this next step? "${e.t.slice(0,140)}${e.t.length>140?"...":""}" The change log keeps a record that it was removed.`,"Remove",()=>{lg.splice(i,1);save("sow",id,{ns_log:lg,next_step:lg.length?lg[lg.length-1].t:""},"SOW next step removed "+bname(id)+": "+e.t.slice(0,80)).then(after)});return}
     lg[i]=Object.assign({},e);delete lg[i].legacy;if(act==="ns-done")lg[i].done={by:me,at:Date.now()};else delete lg[i].done;
-    save("sow",id,{ns_log:lg},(act==="ns-done"?"SOW next step done ":"SOW next step reopened ")+bname(id)).then(after)}
+    const prev=nsLog(s).slice();save("sow",id,{ns_log:lg},(act==="ns-done"?"SOW next step done ":"SOW next step reopened ")+bname(id)).then(()=>{after();if(act==="ns-done")undoToast(`Marked ${bname(id)} done`,()=>save("sow",id,{ns_log:prev},"SOW next step undo "+bname(id)).then(after))})}
   else if(act==="close-go"){e.preventDefault();closeDrawer();go(a.getAttribute("href").slice(1))}
   else if(act==="ask-pre"){const bid=a.dataset.id,code=a.dataset.code,pre=S.steps[a.dataset.pre],s=S.steps[code];if(!pre||!s)return;if(!me){toast("Pick your name first (Which one is you?).");return}const o=stepOwner(bid,pre);
     const ats=o.split(",").map(x=>x.trim()).filter(Boolean);const text=`${ats.map(x=>"@"+x).join(" ")} ${sno(s)} ${s.name} for ${bname(bid)} is waiting on ${sno(pre)} ${pre.name}. Can you finish it, or say when it will be ready?`;

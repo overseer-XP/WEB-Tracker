@@ -4,7 +4,7 @@ function boardCols(){const cfg=S.config.sow_board;
   return phases().map(p=>({name:p.code+" "+p.name,cols:p.steps.map(s=>({label:s.name,steps:[s.code]}))}))}
 /* shared table helpers: rows per page (remembered), a brand find box, sort chips */
 let pager={},tq={},bpOpenG="";
-const pgSize=k=>{const v=ls.get("vt-rows"+(k==="sowl"?"-sowl":""));return v===null||v===undefined||v===""?(k==="sowl"?5:20):+v};
+const pgSize=k=>{const v=ls.get("vt-rows"+(k==="sowl"?"-sowl2":""));return v===null||v===undefined||v===""?(k==="sowl"?20:20):+v};
 function paged(k,rows){const p=pager[k]||(pager[k]={page:1});const size=pgSize(k);const n=rows.length;const pages=size?Math.max(1,Math.ceil(n/size)):1;if(p.page>pages)p.page=pages;if(p.page<1)p.page=1;const start=size?(p.page-1)*size:0;
   const nums=[];for(let i=1;i<=pages;i++)if(i===1||i===pages||Math.abs(i-p.page)<=1)nums.push(i);else if(nums[nums.length-1]!=="…")nums.push("…");
   const html=`<div class="pager"><span class="faint">${n?`Showing ${start+1} to ${size?Math.min(n,start+size):n} of ${n} brands`:"No brands match"}</span>
@@ -81,9 +81,9 @@ function nsCell(bid){const s=S.sow[bid]||{};const lg=nsLog(s);const w=canWrite&&
   const xk=`data-act="xp" data-xk="ns:${esc(bid)}" role="button" aria-expanded="false"`;
   const head=cur?`<div class="nse"><span class="nss">${esc(nsStamp(cur.e))}</span><span class="clamp2 xp" ${xk}>${nsFmt(cur.e.t,nsImp(cur.e))}</span></div>`
     :lg.length?`<span class="nsall xp" ${xk}>✓ All next steps done</span>`:`<span class="faint">None yet</span>`;
-  const hist=rest.length?`<button class="linkb nsmorec" data-act="xp" data-t="+${rest.length} earlier note${rest.length>1?"s":""}">+${rest.length} earlier note${rest.length>1?"s":""}</button><div class="nshist" hidden>${rest.map(({e})=>`<div class="nse${e.done?" isdone":""}"><span class="nss">${esc(nsStamp(e))}${e.done?` · ${esc(doneStamp(e))}`:""}</span><span>${e.done?"✓ ":""}${nsFmt(e.t,nsImp(e))}</span></div>`).join("")}</div>`:"";
+  const hist=false&&rest.length?`<button class="linkb nsmorec" data-act="xp" data-t="+${rest.length} earlier note${rest.length>1?"s":""}">+${rest.length} earlier note${rest.length>1?"s":""}</button><div class="nshist" hidden>${rest.map(({e})=>`<div class="nse${e.done?" isdone":""}"><span class="nss">${esc(nsStamp(e))}${e.done?` · ${esc(doneStamp(e))}`:""}</span><span>${e.done?"✓ ":""}${nsFmt(e.t,nsImp(e))}</span></div>`).join("")}</div>`:"";
   return`<div class="nsc">${head}${hist}
-   <div class="row nsact">${w?`<button class="linkb" data-act="sow-ns" data-id="${esc(bid)}">+ Add</button>`:""}${w&&cur?`<button class="linkb nsdn" data-act="ns-done" data-id="${esc(bid)}" data-i="${cur.i}" title="Mark this next step done">✓ Done</button>`:""}</div></div>`}
+   <div class="row nsact">${w?`<button class="btn sm nsb" data-act="sow-ns" data-id="${esc(bid)}"><span aria-hidden="true">+</span> Add update</button>`:""}${w&&cur?`<button class="btn sm nsb nsbd" data-act="ns-done" data-id="${esc(bid)}" data-i="${cur.i}" title="Mark this next step done">✓ Done</button>`:""}</div></div>`}
 const tzList=()=>[...new Set(clockZones().map(c=>c.zone).concat(Intl.supportedValuesOf?Intl.supportedValuesOf("timeZone"):[]))];
 function nsEntry(text){const z=tzNow();return{t:text,by:me,at:Date.now(),tz:z.tz,tl:z.tl,zone:z.zone}}
 async function addNs(bid,text){const s=S.sow[bid];if(!s)return;if(!me){toast("Pick your name at the top first, so the update shows who wrote it.");return}

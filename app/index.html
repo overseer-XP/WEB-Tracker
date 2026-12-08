@@ -1253,6 +1253,56 @@ main[data-page=sow] table tbody tr:hover td{background:color-mix(in srgb,var(--v
 /* big screens zoom the page: windows must still fit the real screen height */
 @media (min-width:2200px) and (max-resolution:1.1dppx){.drawer:not(.cardback):not(.sowd){max-height:calc(88vh / 1.25)}.drawer.cardback,.drawer.sowd{max-height:calc(90vh / 1.25)}}
 @media (min-width:2900px) and (max-resolution:1.1dppx){.drawer:not(.cardback):not(.sowd){max-height:calc(88vh / 1.5)}.drawer.cardback,.drawer.sowd{max-height:calc(90vh / 1.5)}}
+
+/* ---- SOW tracker mock: bento widgets + clearer list ---- */
+main[data-page=sow] .ib.sgone{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;gap:16px!important;align-items:stretch;margin-bottom:20px;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+main[data-page=sow] .ib.sgone>.it{border:1px solid var(--vb-line)!important;box-shadow:var(--vb-cardsh)!important;background:var(--vb-card)!important}
+main[data-page=sow] .ib.sgone>.sgfoldbtn{position:absolute;right:14px;top:14px;z-index:2}main[data-page=sow] .sgwrap{position:relative}
+main[data-page=sow] .sgone>.it{margin:0;border-radius:16px!important;padding:20px 22px!important;display:flex;flex-direction:column;gap:14px}
+main[data-page=sow] .sgone>.it .itt,main[data-page=sow] .sgw .sgwh b{font-size:16px!important;font-weight:700;color:var(--vb-ink)}
+main[data-page=sow] .sgone>.it .its,main[data-page=sow] .sgw .sgwh span{font-size:13px;color:var(--vb-mute)}
+main[data-page=sow] .sgw .dn{flex:1;align-items:center}
+main[data-page=sow] .sgl li{border-radius:10px!important}
+/* table: one header band, even padding, stronger text */
+main[data-page=sow] table.sowl thead th{font-size:12px!important;letter-spacing:.05em;padding:12px 14px!important}
+main[data-page=sow] table.sowl thead th{white-space:normal!important;line-height:1.35}
+main[data-page=sow] table.sowl thead th.srt{padding:0!important}main[data-page=sow] table.sowl thead th.srt .srtb{white-space:normal;text-align:left;padding:12px 14px}main[data-page=sow] table.sowl .srtb .sa{flex-shrink:0}
+main[data-page=sow] table.sowl td{padding:16px 14px!important;color:var(--vb-ink)}
+main[data-page=sow] table.sowl td.lblk{color:var(--vb-ink)!important}
+main[data-page=sow] table.sowl{table-layout:fixed;width:100%}
+main[data-page=sow] table.sowl th,main[data-page=sow] table.sowl td{min-width:0!important;max-width:none!important}
+main[data-page=sow] table.sowl th:nth-child(1){width:15%}main[data-page=sow] table.sowl th:nth-child(2){width:7%}main[data-page=sow] table.sowl th:nth-child(3){width:12.5%}
+main[data-page=sow] table.sowl th:nth-child(4){width:14%}main[data-page=sow] table.sowl th:nth-child(5){width:11%}main[data-page=sow] table.sowl th:nth-child(6){width:17%}main[data-page=sow] table.sowl th:nth-child(7){width:23.5%}
+main[data-page=sow] table.sowl td{white-space:normal;overflow-wrap:anywhere}
+main[data-page=sow] table.sowl td:nth-child(3) select{width:100%}
+main[data-page=sow] table.sowl td.ldt .tsl{flex-wrap:wrap}
+@media (max-width:1400px){main[data-page=sow] table.sowl{min-width:1180px}}
+/* next steps buttons */
+.nsact{gap:8px!important;margin-top:8px}
+.btn.nsb{height:28px;padding:0 10px;border-radius:8px;font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;gap:5px;text-decoration:none!important;background:var(--vb-card,var(--panel));border:1px solid var(--vb-line,var(--line2));color:var(--vb-ink,var(--ink))}
+.btn.nsb:hover{border-color:var(--accent);color:var(--accent)}
+.btn.nsbd{background:color-mix(in srgb,var(--ok) 12%,var(--vb-card,var(--panel)));border-color:color-mix(in srgb,var(--ok) 40%,transparent);color:var(--ok)}
+.btn.nsbd:hover{background:var(--ok);color:#fff;border-color:var(--ok)}
+
+/* ---- p75 mock: lateness, undo, quiet buttons ---- */
+main[data-page=sow] .sgn ol.sgl{max-height:316px!important;overflow-y:auto!important;max-height:316px;overflow-y:auto;padding-right:4px;scrollbar-width:thin}
+main[data-page=sow] .sgn ol.sgl li{grid-template-columns:104px minmax(0,1fr) auto!important;gap:12px!important;padding:8px 10px}
+main[data-page=sow] .sgl li .sgn-r{text-align:left;font-variant-numeric:tabular-nums;font-size:13px}
+main[data-page=sow] .sgn ol.sgl li.late .sgn-r{color:var(--bad)!important;font-weight:700!important}
+main[data-page=sow] .sgl li .sgn-d{font-size:12.5px;color:var(--vb-mute,var(--muted))}
+.sglate{color:var(--bad);font-weight:700}
+main[data-page=sow] .sgpg{display:none}
+main[data-page=sow] table.sowl td.ldt .dc.bad{color:var(--bad)!important;font-weight:700}
+.stlab{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--vb-mute,var(--muted));margin:0 4px 0 8px;align-self:center;white-space:nowrap}
+.toast.act{pointer-events:auto;display:flex;align-items:center;gap:14px;padding:10px 12px 10px 16px}
+.toast .tundo{background:transparent;border:0;color:inherit;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:2px 4px}
+/* one button style; row buttons quiet until hover or focus */
+.btn.nsb,.btn.nsbd{background:transparent!important;border:1px solid var(--vb-line,var(--line2))!important;color:var(--vb-mute,var(--muted))!important;border-radius:8px}
+main[data-page=sow] table.sowl tr .nsacts{opacity:.45;transition:opacity .15s}
+main[data-page=sow] table.sowl tr:hover .nsacts,main[data-page=sow] table.sowl tr:focus-within .nsacts{opacity:1}
+main[data-page=sow] table.sowl tr:hover .btn.nsb,main[data-page=sow] table.sowl tr:focus-within .btn.nsb{color:var(--vb-ink,var(--ink))!important}
+.btn.nsb:hover,.btn.nsb:focus-visible{border-color:var(--accent)!important;color:var(--accent)!important}
+@media (hover:none){main[data-page=sow] table.sowl tr .nsacts{opacity:1}}
 </style>
 
 <div class="app">
@@ -1294,6 +1344,7 @@ try{const sv=ls.get("vt-simple");if(sv!==null)simple=sv==="1";me=ls.get("vt-me")
 const $=s=>document.querySelector(s);
 const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const key=s=>String(s||"").replace(/[^A-Za-z]/g,"");
+function undoToast(m,fn){const t=$("#toast");t.innerHTML=`<span>${esc(m)}</span><button type="button" class="tundo">Undo</button>`;t.classList.add("show","act");const b=t.querySelector(".tundo");b.onclick=()=>{t.classList.remove("show","act");clearTimeout(toast.t);fn()};clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("show","act"),8000)}
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("show"),2400)}
 const L=n=>(S.config.lists&&S.config.lists[n])||[];
 const people=()=>((S.config.people&&S.config.people.people)||[]);
@@ -1933,27 +1984,27 @@ function closePop(){const el=$("#pop");if(el)el.remove();pop=null}
 function sowStrip(bs){const sowTopF=ls.get("vt-sowtop")==="folded";const xs=bs.filter(b=>!onHold(b));
   const m1=new Date(today().getFullYear(),today().getMonth()+1,1);
   const sig=xs.map(b=>({b,s:S.sow[b.id]||{}})).filter(x=>x.s.stage!=="Signed"&&parseD(x.s.target_sign)&&parseD(x.s.target_sign)<m1).sort((x,y)=>String(x.s.target_sign).localeCompare(String(y.s.target_sign)));
-  const late=sig.filter(x=>dayDiff(x.s.target_sign)<0).length;const SGP=5;const sgPages=Math.max(1,Math.ceil(sig.length/SGP));const sgPage=Math.min(sgPages,Math.max(1,(window.__sgp||1)));const show=sig.slice((sgPage-1)*SGP,sgPage*SGP);
+  const late=sig.filter(x=>dayDiff(x.s.target_sign)<0).length;const SGP=999;const sgPages=Math.max(1,Math.ceil(sig.length/SGP));const sgPage=Math.min(sgPages,Math.max(1,(window.__sgp||1)));const show=sig.slice((sgPage-1)*SGP,sgPage*SGP);
   const rel=n=>n<0?`${-n} day${n===-1?"":"s"} late`:n===0?"Today":n===1?"Tomorrow":`In ${n} days`;
-  const t1=`<div class="it s7 tint-b sgn">${IB.head("Signing order",`Past target and due this month, earliest first`,sig.length?`${sig.length} to sign${late?` · ${late} late`:""}`:"")}
-   ${show.length?`<ol class="sgl">${show.map((x,k)=>{const n=dayDiff(x.s.target_sign);return`<li class="${n<0?"late":n<=7?"soon":""}"><span class="sgn-i">${(sgPage-1)*SGP+k+1}</span><a class="bname" href="#${brandHash(x.b.id,"sow")}">${esc(x.b.name)}</a><span class="sgn-d">${esc(fmtD(x.s.target_sign,true))}</span><span class="sgn-r">${rel(n)}</span></li>`}).join("")}</ol>${sgPages>1?`<div class="sgpg"><span class="faint">${(sgPage-1)*SGP+1} to ${Math.min(sig.length,sgPage*SGP)} of ${sig.length}</span><button data-act="sgpg" data-v="${sgPage-1}" aria-label="Previous" ${sgPage<=1?"disabled":""}>‹</button>${Array.from({length:sgPages},(_,i)=>`<button data-act="sgpg" data-v="${i+1}" class="${i+1===sgPage?"on":""}" aria-current="${i+1===sgPage}">${i+1}</button>`).join("")}<button data-act="sgpg" data-v="${sgPage+1}" aria-label="Next" ${sgPage>=sgPages?"disabled":""}>›</button></div>`:""}`:`<span class="itx faint">Nothing due to sign this month.</span>`}</div>`;
+  const t1=`<div class="it s7 tint-b sgn">${IB.head("Signing order",`Most late first, then due this month`,sig.length?`${late?`<b class="sglate">${late} late</b> · `:""}${sig.length} to sign`:"")}
+   ${show.length?`<ol class="sgl">${show.map((x,k)=>{const n=dayDiff(x.s.target_sign);return`<li class="${n<0?"late":n<=7?"soon":""}"><span class="sgn-r">${rel(n)}</span><a class="bname" href="#${brandHash(x.b.id,"sow")}">${esc(x.b.name)}</a><span class="sgn-d">target ${esc(fmtD(x.s.target_sign,true))}</span></li>`}).join("")}</ol>${sgPages>1?`<div class="sgpg"><span class="faint">${(sgPage-1)*SGP+1} to ${Math.min(sig.length,sgPage*SGP)} of ${sig.length}</span><button data-act="sgpg" data-v="${sgPage-1}" aria-label="Previous" ${sgPage<=1?"disabled":""}>‹</button>${Array.from({length:sgPages},(_,i)=>`<button data-act="sgpg" data-v="${i+1}" class="${i+1===sgPage?"on":""}" aria-current="${i+1===sgPage}">${i+1}</button>`).join("")}<button data-act="sgpg" data-v="${sgPage+1}" aria-label="Next" ${sgPage>=sgPages?"disabled":""}>›</button></div>`:""}`:`<span class="itx faint">Nothing due to sign this month.</span>`}</div>`;
   const ps=phases();const far=bid=>{let k=-1;ps.forEach((p,i)=>{if(p.steps.some(s=>{const v=stepState(bid,s.code).status;return v==="Done"||v==="In Progress"}))k=i});return k};
   const cnt=ps.map((p,i)=>({p,i,n:xs.filter(b=>far(b.id)===i).length}));const signed=xs.filter(b=>(S.sow[b.id]||{}).stage==="Signed").length;const mx=Math.max(1,...cnt.map(x=>x.n));
   const t2=`<div class="phstrip" role="group" aria-label="Where brands are"><span class="phl">Where brands are <small>furthest phase reached</small></span>${cnt.map(x=>`<span class="phs g${x.i%7}" title="${esc((x.i+1)+" "+(x.p.name||"")+": "+x.n+" brands")}"><b>${x.n}</b>${x.i+1} ${esc(x.p.name||"")}</span>`).join("")}<span class="phl r">${signed} signed</span></div>`;
   const tot=cnt.reduce((a,x)=>a+x.n,0)||1;let acc=0;const R=52,C=2*Math.PI*R;
   const arcs=cnt.filter(x=>x.n).map(x=>{const len=x.n/tot*C;const s=`<circle r="${R}" cx="70" cy="70" fill="none" stroke="var(--g${x.i%7})" stroke-width="22" stroke-dasharray="${Math.max(0,len-2)} ${C}" stroke-dashoffset="${-acc}" transform="rotate(-90 70 70)"><title>${esc((x.i+1)+" "+(x.p.name||"")+": "+x.n)}</title></circle>`;acc+=len;return s}).join("");
-  const donut=`<div class="it s5 sgw"><div class="sgwh"><b>Where brands are</b><span>Furthest onboarding phase each brand has reached</span></div><div class="dn"><svg viewBox="0 0 140 140" width="150" height="150" role="img" aria-label="Brands by phase">${arcs}<text x="70" y="66" text-anchor="middle" font-size="24" font-weight="700" fill="var(--ink)">${tot}</text><text x="70" y="86" text-anchor="middle" font-size="11" fill="var(--muted)">active brands</text></svg>
+  const donut=`<div class="it s5 sgw"><div class="sgwh"><b>Onboarding phase</b><span>${tot} active of ${bs.length} · furthest phase reached. Separate from SOW stage.</span></div><div class="dn"><svg viewBox="0 0 140 140" width="150" height="150" role="img" aria-label="Brands by phase">${arcs}<text x="70" y="66" text-anchor="middle" font-size="24" font-weight="700" fill="var(--ink)">${tot}</text><text x="70" y="86" text-anchor="middle" font-size="11" fill="var(--muted)">active brands</text></svg>
    <ul class="dnl">${cnt.map(x=>`<li class="${x.n?"":"z"}"><i style="background:var(--g${x.i%7})"></i><span>${x.i+1} ${esc(x.p.name||"")}</span><b>${x.n}</b></li>`).join("")}<li class="sig"><i></i><span>Signed</span><b>${signed}</b></li></ul></div></div>`;
   const one=`<div class="sgfold${sowTopF?" man":""}"><b>Signing order</b> ${sig.length} to sign, ${late} late · <b>Where brands are</b> ${cnt.map(x=>`<span class="dot" style="background:var(--g${x.i%7})"></span>${x.n}`).join(" ")}<button class="btn sm quiet" data-act="sowtop" data-v="">Show ▾</button></div>`;
   return one+`<div class="sgwrap${sowTopF?" folded":""}"><div class="ib strip sstrip two sgone"><button class="sgfoldbtn" data-act="sowtop" data-v="folded" title="Fold" aria-label="Fold signing order and where brands are">⌃</button>${t1.replace('<div class="it s7 tint-b sgn">','<div class="it s7 sgn">')}${donut}</div></div>`}
 function vSow(){
   const bs=brandList().filter(b=>!isInternal(b));
-  const rows=bs.filter(b=>tqMatch("sowl",b)).map(b=>({b,s:Object.assign({brand:b.id},S.sow[b.id]||{})})).sort((x,y)=>(onHold(x.b)?1:0)-(onHold(y.b)?1:0)||String(x.s.target_sign||"9999").localeCompare(String(y.s.target_sign||"9999")));
+  const rows=bs.filter(b=>tqMatch("sowl",b)).map(b=>({b,s:Object.assign({brand:b.id},S.sow[b.id]||{})})).sort((x,y)=>(onHold(x.b)?1:0)-(onHold(y.b)?1:0)||(x.s.stage==="Signed"?1:0)-(y.s.stage==="Signed"?1:0)||String(x.s.target_sign||"9999").localeCompare(String(y.s.target_sign||"9999")));
   let h=`<h1>SOW tracker</h1>`+sowStrip(bs)+viewSeg("sowview",sowView,[["board","Progress board"],["list","Sign dates and blockers"]]);
   if(sowView==="board")return h+sowBoard();
   const stg=window.__stg||"";const cnt=k=>rows.filter(r=>(r.s.stage||"Not Started")===k).length;
-  h+=`<div class="stabs" role="tablist">${findBox("sowl",rows.length)}${[["","All",rows.length]].concat(L("sow_stage").map(k=>[k,k,cnt(k)]).filter(x=>x[2])).map(([v,l,n])=>`<button class="${stg===v?"on":""}" data-act="stg" data-v="${esc(v)}">${esc(l)} <span>${n}</span></button>`).join("")}</div>`;
-  h+=`<div class="tw"><table class="sowl"><thead><tr>${sortTh("sowl","brand","Brand and founder")}${sortTh("sowl","pri","Priority","lpri")}${sortTh("sowl","stage","Stage")}${sortTh("sowl","sign","Sign dates")}<th>Next steps</th><th>Blocker</th><th>Documents</th></tr></thead><tbody>`;
+  h+=`<div class="stabs" role="tablist" aria-label="SOW stage">${findBox("sowl",rows.length)}<span class="stlab">SOW stage</span>${[["","All",rows.length]].concat(L("sow_stage").map(k=>[k,k,cnt(k)]).filter(x=>x[2])).map(([v,l,n])=>`<button class="${stg===v?"on":""}" data-act="stg" data-v="${esc(v)}">${esc(l)} <span>${n}</span></button>`).join("")}</div>`;
+  h+=`<div class="tw"><table class="sowl"><thead><tr>${sortTh("sowl","brand","Brand and founder")}${sortTh("sowl","pri","Priority","lpri")}${sortTh("sowl","stage","SOW stage")}${sortTh("sowl","sign","Sign dates")}<th>Documents</th><th>Blocker</th><th>Next steps</th></tr></thead><tbody>`;
   const tstep=(lab,d,done)=>{if(!d)return`<div class="tsl"><span class="tsd none"></span><span class="faint">${lab} not set</span></div>`;const n=dayDiff(d);const k=done?"done":n<0?"bad":n<=7?"warn":"ok";
     const g=done?(lab==="Sign"?"Signed":"Done"):n<0?`${-n} day${n===-1?"":"s"} late`:n===0?"today":`${n} day${n===1?"":"s"} left`;return`<div class="tsl"><span class="tsd ${k}"></span><span>${lab} ${esc(fmtD(d,true))}</span><small class="dc ${k}">${g}</small></div>`};
   const pgL=paged("sowl",tsortRows("sowl",(window.__stg||"")?rows.filter(r=>(r.s.stage||"Not Started")===window.__stg):rows,{brand:r=>r.b.name,pri:r=>Number(r.s.priority)||9,stage:r=>L("sow_stage").indexOf(r.s.stage||"Not Started"),sign:r=>r.s.target_sign||"9999"}));for(const{b,s}of pgL.rows){const fz=b.founder_zone||"";const fc=b.founder_country||"";
@@ -1961,7 +2012,7 @@ function vSow(){
     const signed=s.stage==="Signed";
     h+=`<tr><td class="lbc" data-act="open" data-kind="sow" data-id="${esc(b.id)}" tabindex="0" role="button" aria-label="Edit ${esc(b.name)} SOW details" title="Click to edit ${esc(b.name)}"><span class="bname">${esc(b.name)}</span>${onHold(b)?` <span class="tag">On hold</span>`:""}<span class="lfe" aria-hidden="true">✎ Edit</span>${who}</td><td class="lpri">${s.priority?`<span class="prib p${esc(String(s.priority))}">P${esc(String(s.priority))}</span>`:`<span class="faint">–</span>`}</td><td>${statusSel("sow",b.id,s.stage||"Not Started",L("sow_stage"),canEdit&&canWrite)}</td>
      <td class="ldt">${tstep("Draft",s.draft_due,signed)}<div class="tsbar"></div>${tstep("Sign",s.target_sign,signed)}</td>
-     <td class="lns">${nsCell(b.id)}</td><td class="muted lblk">${s.blocker?`<div class="nsc"><span class="clamp3 xp" tabindex="0" role="button" aria-expanded="false" data-act="xp" data-xk="blk:${esc(b.id)}">${nsFmt(s.blocker,true)}</span></div>`:'<span class="faint">None</span>'}</td><td class="ldocs">${sowDocChips(b.id,true)}</td></tr>`}
+     <td class="ldocs">${sowDocChips(b.id,true)}</td><td class="muted lblk">${s.blocker?`<div class="nsc"><span class="clamp3 xp" tabindex="0" role="button" aria-expanded="false" data-act="xp" data-xk="blk:${esc(b.id)}">${nsFmt(s.blocker,true)}</span></div>`:'<span class="faint">None</span>'}</td><td class="lns">${nsCell(b.id)}</td></tr>`}
   return h+`</tbody></table></div>`+pgL.html}
 function accStrip(){const all=withId(S.access).filter(a=>a.status!=="Not Needed"&&S.brands[a.brand]&&!holdOf(a.brand));const g=all.filter(accGranted).length;const op=all.filter(accOpen);
   const byP={};for(const a of op)byP[a.platform]=(byP[a.platform]||0)+1;const top=Object.entries(byP).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([l,n])=>({l:l.replace(/ (Ads Manager|Seller Central|Business Manager)$/,""),t:l,n}));
@@ -2661,7 +2712,7 @@ function boardCols(){const cfg=S.config.sow_board;
   return phases().map(p=>({name:p.code+" "+p.name,cols:p.steps.map(s=>({label:s.name,steps:[s.code]}))}))}
 /* shared table helpers: rows per page (remembered), a brand find box, sort chips */
 let pager={},tq={},bpOpenG="";
-const pgSize=k=>{const v=ls.get("vt-rows"+(k==="sowl"?"-sowl":""));return v===null||v===undefined||v===""?(k==="sowl"?5:20):+v};
+const pgSize=k=>{const v=ls.get("vt-rows"+(k==="sowl"?"-sowl2":""));return v===null||v===undefined||v===""?(k==="sowl"?20:20):+v};
 function paged(k,rows){const p=pager[k]||(pager[k]={page:1});const size=pgSize(k);const n=rows.length;const pages=size?Math.max(1,Math.ceil(n/size)):1;if(p.page>pages)p.page=pages;if(p.page<1)p.page=1;const start=size?(p.page-1)*size:0;
   const nums=[];for(let i=1;i<=pages;i++)if(i===1||i===pages||Math.abs(i-p.page)<=1)nums.push(i);else if(nums[nums.length-1]!=="…")nums.push("…");
   const html=`<div class="pager"><span class="faint">${n?`Showing ${start+1} to ${size?Math.min(n,start+size):n} of ${n} brands`:"No brands match"}</span>
@@ -2738,9 +2789,9 @@ function nsCell(bid){const s=S.sow[bid]||{};const lg=nsLog(s);const w=canWrite&&
   const xk=`data-act="xp" data-xk="ns:${esc(bid)}" role="button" aria-expanded="false"`;
   const head=cur?`<div class="nse"><span class="nss">${esc(nsStamp(cur.e))}</span><span class="clamp2 xp" ${xk}>${nsFmt(cur.e.t,nsImp(cur.e))}</span></div>`
     :lg.length?`<span class="nsall xp" ${xk}>✓ All next steps done</span>`:`<span class="faint">None yet</span>`;
-  const hist=rest.length?`<button class="linkb nsmorec" data-act="xp" data-t="+${rest.length} earlier note${rest.length>1?"s":""}">+${rest.length} earlier note${rest.length>1?"s":""}</button><div class="nshist" hidden>${rest.map(({e})=>`<div class="nse${e.done?" isdone":""}"><span class="nss">${esc(nsStamp(e))}${e.done?` · ${esc(doneStamp(e))}`:""}</span><span>${e.done?"✓ ":""}${nsFmt(e.t,nsImp(e))}</span></div>`).join("")}</div>`:"";
+  const hist=false&&rest.length?`<button class="linkb nsmorec" data-act="xp" data-t="+${rest.length} earlier note${rest.length>1?"s":""}">+${rest.length} earlier note${rest.length>1?"s":""}</button><div class="nshist" hidden>${rest.map(({e})=>`<div class="nse${e.done?" isdone":""}"><span class="nss">${esc(nsStamp(e))}${e.done?` · ${esc(doneStamp(e))}`:""}</span><span>${e.done?"✓ ":""}${nsFmt(e.t,nsImp(e))}</span></div>`).join("")}</div>`:"";
   return`<div class="nsc">${head}${hist}
-   <div class="row nsact">${w?`<button class="linkb" data-act="sow-ns" data-id="${esc(bid)}">+ Add</button>`:""}${w&&cur?`<button class="linkb nsdn" data-act="ns-done" data-id="${esc(bid)}" data-i="${cur.i}" title="Mark this next step done">✓ Done</button>`:""}</div></div>`}
+   <div class="row nsact">${w?`<button class="btn sm nsb" data-act="sow-ns" data-id="${esc(bid)}"><span aria-hidden="true">+</span> Add update</button>`:""}${w&&cur?`<button class="btn sm nsb nsbd" data-act="ns-done" data-id="${esc(bid)}" data-i="${cur.i}" title="Mark this next step done">✓ Done</button>`:""}</div></div>`}
 const tzList=()=>[...new Set(clockZones().map(c=>c.zone).concat(Intl.supportedValuesOf?Intl.supportedValuesOf("timeZone"):[]))];
 function nsEntry(text){const z=tzNow();return{t:text,by:me,at:Date.now(),tz:z.tz,tl:z.tl,zone:z.zone}}
 async function addNs(bid,text){const s=S.sow[bid];if(!s)return;if(!me){toast("Pick your name at the top first, so the update shows who wrote it.");return}
@@ -3214,7 +3265,7 @@ document.addEventListener("click",e=>{
     const after=()=>{if(drawerCtx&&drawerCtx.kind==="sow"&&drawerCtx.id===id)openDrawer("sow",id,null,true)};
     if(act==="ns-del"){confirmBox(`Remove this next step? "${e.t.slice(0,140)}${e.t.length>140?"...":""}" The change log keeps a record that it was removed.`,"Remove",()=>{lg.splice(i,1);save("sow",id,{ns_log:lg,next_step:lg.length?lg[lg.length-1].t:""},"SOW next step removed "+bname(id)+": "+e.t.slice(0,80)).then(after)});return}
     lg[i]=Object.assign({},e);delete lg[i].legacy;if(act==="ns-done")lg[i].done={by:me,at:Date.now()};else delete lg[i].done;
-    save("sow",id,{ns_log:lg},(act==="ns-done"?"SOW next step done ":"SOW next step reopened ")+bname(id)).then(after)}
+    const prev=nsLog(s).slice();save("sow",id,{ns_log:lg},(act==="ns-done"?"SOW next step done ":"SOW next step reopened ")+bname(id)).then(()=>{after();if(act==="ns-done")undoToast(`Marked ${bname(id)} done`,()=>save("sow",id,{ns_log:prev},"SOW next step undo "+bname(id)).then(after))})}
   else if(act==="close-go"){e.preventDefault();closeDrawer();go(a.getAttribute("href").slice(1))}
   else if(act==="ask-pre"){const bid=a.dataset.id,code=a.dataset.code,pre=S.steps[a.dataset.pre],s=S.steps[code];if(!pre||!s)return;if(!me){toast("Pick your name first (Which one is you?).");return}const o=stepOwner(bid,pre);
     const ats=o.split(",").map(x=>x.trim()).filter(Boolean);const text=`${ats.map(x=>"@"+x).join(" ")} ${sno(s)} ${s.name} for ${bname(bid)} is waiting on ${sno(pre)} ${pre.name}. Can you finish it, or say when it will be ready?`;

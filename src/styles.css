@@ -1249,3 +1249,53 @@ main[data-page=sow] table tbody tr:hover td{background:color-mix(in srgb,var(--v
 /* big screens zoom the page: windows must still fit the real screen height */
 @media (min-width:2200px) and (max-resolution:1.1dppx){.drawer:not(.cardback):not(.sowd){max-height:calc(88vh / 1.25)}.drawer.cardback,.drawer.sowd{max-height:calc(90vh / 1.25)}}
 @media (min-width:2900px) and (max-resolution:1.1dppx){.drawer:not(.cardback):not(.sowd){max-height:calc(88vh / 1.5)}.drawer.cardback,.drawer.sowd{max-height:calc(90vh / 1.5)}}
+
+/* ---- SOW tracker mock: bento widgets + clearer list ---- */
+main[data-page=sow] .ib.sgone{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;gap:16px!important;align-items:stretch;margin-bottom:20px;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+main[data-page=sow] .ib.sgone>.it{border:1px solid var(--vb-line)!important;box-shadow:var(--vb-cardsh)!important;background:var(--vb-card)!important}
+main[data-page=sow] .ib.sgone>.sgfoldbtn{position:absolute;right:14px;top:14px;z-index:2}main[data-page=sow] .sgwrap{position:relative}
+main[data-page=sow] .sgone>.it{margin:0;border-radius:16px!important;padding:20px 22px!important;display:flex;flex-direction:column;gap:14px}
+main[data-page=sow] .sgone>.it .itt,main[data-page=sow] .sgw .sgwh b{font-size:16px!important;font-weight:700;color:var(--vb-ink)}
+main[data-page=sow] .sgone>.it .its,main[data-page=sow] .sgw .sgwh span{font-size:13px;color:var(--vb-mute)}
+main[data-page=sow] .sgw .dn{flex:1;align-items:center}
+main[data-page=sow] .sgl li{border-radius:10px!important}
+/* table: one header band, even padding, stronger text */
+main[data-page=sow] table.sowl thead th{font-size:12px!important;letter-spacing:.05em;padding:12px 14px!important}
+main[data-page=sow] table.sowl thead th{white-space:normal!important;line-height:1.35}
+main[data-page=sow] table.sowl thead th.srt{padding:0!important}main[data-page=sow] table.sowl thead th.srt .srtb{white-space:normal;text-align:left;padding:12px 14px}main[data-page=sow] table.sowl .srtb .sa{flex-shrink:0}
+main[data-page=sow] table.sowl td{padding:16px 14px!important;color:var(--vb-ink)}
+main[data-page=sow] table.sowl td.lblk{color:var(--vb-ink)!important}
+main[data-page=sow] table.sowl{table-layout:fixed;width:100%}
+main[data-page=sow] table.sowl th,main[data-page=sow] table.sowl td{min-width:0!important;max-width:none!important}
+main[data-page=sow] table.sowl th:nth-child(1){width:15%}main[data-page=sow] table.sowl th:nth-child(2){width:7%}main[data-page=sow] table.sowl th:nth-child(3){width:12.5%}
+main[data-page=sow] table.sowl th:nth-child(4){width:14%}main[data-page=sow] table.sowl th:nth-child(5){width:11%}main[data-page=sow] table.sowl th:nth-child(6){width:17%}main[data-page=sow] table.sowl th:nth-child(7){width:23.5%}
+main[data-page=sow] table.sowl td{white-space:normal;overflow-wrap:anywhere}
+main[data-page=sow] table.sowl td:nth-child(3) select{width:100%}
+main[data-page=sow] table.sowl td.ldt .tsl{flex-wrap:wrap}
+@media (max-width:1400px){main[data-page=sow] table.sowl{min-width:1180px}}
+/* next steps buttons */
+.nsact{gap:8px!important;margin-top:8px}
+.btn.nsb{height:28px;padding:0 10px;border-radius:8px;font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;gap:5px;text-decoration:none!important;background:var(--vb-card,var(--panel));border:1px solid var(--vb-line,var(--line2));color:var(--vb-ink,var(--ink))}
+.btn.nsb:hover{border-color:var(--accent);color:var(--accent)}
+.btn.nsbd{background:color-mix(in srgb,var(--ok) 12%,var(--vb-card,var(--panel)));border-color:color-mix(in srgb,var(--ok) 40%,transparent);color:var(--ok)}
+.btn.nsbd:hover{background:var(--ok);color:#fff;border-color:var(--ok)}
+
+/* ---- p75 mock: lateness, undo, quiet buttons ---- */
+main[data-page=sow] .sgn ol.sgl{max-height:316px!important;overflow-y:auto!important;max-height:316px;overflow-y:auto;padding-right:4px;scrollbar-width:thin}
+main[data-page=sow] .sgn ol.sgl li{grid-template-columns:104px minmax(0,1fr) auto!important;gap:12px!important;padding:8px 10px}
+main[data-page=sow] .sgl li .sgn-r{text-align:left;font-variant-numeric:tabular-nums;font-size:13px}
+main[data-page=sow] .sgn ol.sgl li.late .sgn-r{color:var(--bad)!important;font-weight:700!important}
+main[data-page=sow] .sgl li .sgn-d{font-size:12.5px;color:var(--vb-mute,var(--muted))}
+.sglate{color:var(--bad);font-weight:700}
+main[data-page=sow] .sgpg{display:none}
+main[data-page=sow] table.sowl td.ldt .dc.bad{color:var(--bad)!important;font-weight:700}
+.stlab{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--vb-mute,var(--muted));margin:0 4px 0 8px;align-self:center;white-space:nowrap}
+.toast.act{pointer-events:auto;display:flex;align-items:center;gap:14px;padding:10px 12px 10px 16px}
+.toast .tundo{background:transparent;border:0;color:inherit;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:2px 4px}
+/* one button style; row buttons quiet until hover or focus */
+.btn.nsb,.btn.nsbd{background:transparent!important;border:1px solid var(--vb-line,var(--line2))!important;color:var(--vb-mute,var(--muted))!important;border-radius:8px}
+main[data-page=sow] table.sowl tr .nsacts{opacity:.45;transition:opacity .15s}
+main[data-page=sow] table.sowl tr:hover .nsacts,main[data-page=sow] table.sowl tr:focus-within .nsacts{opacity:1}
+main[data-page=sow] table.sowl tr:hover .btn.nsb,main[data-page=sow] table.sowl tr:focus-within .btn.nsb{color:var(--vb-ink,var(--ink))!important}
+.btn.nsb:hover,.btn.nsb:focus-visible{border-color:var(--accent)!important;color:var(--accent)!important}
+@media (hover:none){main[data-page=sow] table.sowl tr .nsacts{opacity:1}}
