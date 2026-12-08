@@ -16,3 +16,4 @@ docs/valflo-audit.html
 
 # taste skill: marketing-site photo and icon library, not needed for VALFLO (kept local only)
 .claude/skills/design-taste-frontend/assets/
+.claude/settings.local.json
