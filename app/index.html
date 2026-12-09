@@ -1303,6 +1303,26 @@ main[data-page=sow] table.sowl tr:hover .nsacts,main[data-page=sow] table.sowl t
 main[data-page=sow] table.sowl tr:hover .btn.nsb,main[data-page=sow] table.sowl tr:focus-within .btn.nsb{color:var(--vb-ink,var(--ink))!important}
 .btn.nsb:hover,.btn.nsb:focus-visible{border-color:var(--accent)!important;color:var(--accent)!important}
 @media (hover:none){main[data-page=sow] table.sowl tr .nsacts{opacity:1}}
+
+/* ---- p76 polish ---- */
+::selection{background:color-mix(in srgb,var(--accent) 26%,transparent)}
+.nav a.on,.blink.on,.rsub a.on{box-shadow:none!important}
+.nav a.on svg,.blink.on svg{color:var(--ember)}
+.nsold{display:inline-block;margin-left:4px;padding:0 6px;border-radius:6px;font-size:11.5px;font-weight:600;color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,transparent)}
+main[data-page=sow] td.lbc .lfd .linkb{font-size:12.5px;font-weight:500;color:var(--vb-mute,var(--muted));text-decoration:none}
+main[data-page=sow] td.lbc .lfd .linkb:hover,main[data-page=sow] td.lbc .lfd .linkb:focus-visible{color:var(--accent);text-decoration:underline}
+main[data-page=sow] .sgn ol.sgl li .sgn-d,main[data-page=sow] .sgn ol.sgl li .sgn-r{font-variant-numeric:tabular-nums}
+@media (max-width:900px){
+ main[data-page=sow] .ib.sgone{grid-template-columns:minmax(0,1fr)!important}
+ main[data-page=sow] .ib.sgone>.it{grid-column:1/-1!important;padding:16px!important}
+ main[data-page=sow] .sgone .ith{flex-wrap:wrap;gap:8px}
+ main[data-page=sow] .sgn ol.sgl li{grid-template-columns:92px minmax(0,1fr)!important;row-gap:2px!important}
+ main[data-page=sow] .sgn ol.sgl li .sgn-d{grid-column:2}
+ main[data-page=sow] .sgn ol.sgl li .sgn-r{display:block!important}
+ main[data-page=sow] .sgn ol.sgl li .bname{text-align:left;justify-self:start;max-width:100%}
+ main[data-page=sow] .sgone .sgn .ith{padding-right:34px}
+ main[data-page=sow] .sgw .dn{flex-wrap:wrap;justify-content:center}
+}
 </style>
 
 <div class="app">
@@ -1591,7 +1611,7 @@ function renderMain(){
   m.innerHTML=ro+(v==="leadership"?vLeadership():v==="brand"?vBrand(route.id):v==="mine"?vMine():v==="sow"?vSow():v==="access"?vAccess():v==="bp"?vBp():v==="settings"?vSettings():v==="org"?vOrg():v==="client"?(pageOn("brand","founder")&&(canEdit||pageRule("brand","founder")==="everyone")?vClient(route.id):vMine()):vOverview());if(window.__afterMain)window.__afterMain.forEach(f=>{try{f()}catch(e){}});
 }
 function canChangeTask(t){if(!canWrite)return false;if(canEdit)return true;return isPerson(t.owner,me)||(t.support||[]).some(x=>isPerson(x,me))}
-function statusSel(kind,id,val,list,enabled,extra){return`<select class="ps ${cls(val)}" data-act="status" data-kind="${kind}" data-id="${esc(id)}" ${extra||""} ${enabled?"":"disabled"} aria-label="Status">${opts(list,val,false)}</select>`}
+function statusSel(kind,id,val,list,enabled,extra){return`<select class="ps ${cls(val)}" data-act="status" data-kind="${kind}" data-id="${esc(id)}" ${extra||""} ${enabled?"":"disabled"} aria-label="${kind==="sow"?"SOW stage":"Status"}">${opts(list,val,false)}</select>`}
 
 /* ---------- My tasks ---------- */
 let mineTab=null,mineVert="",sinceTs=null;
@@ -1993,7 +2013,7 @@ function sowStrip(bs){const sowTopF=ls.get("vt-sowtop")==="folded";const xs=bs.f
   const t2=`<div class="phstrip" role="group" aria-label="Where brands are"><span class="phl">Where brands are <small>furthest phase reached</small></span>${cnt.map(x=>`<span class="phs g${x.i%7}" title="${esc((x.i+1)+" "+(x.p.name||"")+": "+x.n+" brands")}"><b>${x.n}</b>${x.i+1} ${esc(x.p.name||"")}</span>`).join("")}<span class="phl r">${signed} signed</span></div>`;
   const tot=cnt.reduce((a,x)=>a+x.n,0)||1;let acc=0;const R=52,C=2*Math.PI*R;
   const arcs=cnt.filter(x=>x.n).map(x=>{const len=x.n/tot*C;const s=`<circle r="${R}" cx="70" cy="70" fill="none" stroke="var(--g${x.i%7})" stroke-width="22" stroke-dasharray="${Math.max(0,len-2)} ${C}" stroke-dashoffset="${-acc}" transform="rotate(-90 70 70)"><title>${esc((x.i+1)+" "+(x.p.name||"")+": "+x.n)}</title></circle>`;acc+=len;return s}).join("");
-  const donut=`<div class="it s5 sgw"><div class="sgwh"><b>Onboarding phase</b><span>${tot} active of ${bs.length} · furthest phase reached. Separate from SOW stage.</span></div><div class="dn"><svg viewBox="0 0 140 140" width="150" height="150" role="img" aria-label="Brands by phase">${arcs}<text x="70" y="66" text-anchor="middle" font-size="24" font-weight="700" fill="var(--ink)">${tot}</text><text x="70" y="86" text-anchor="middle" font-size="11" fill="var(--muted)">active brands</text></svg>
+  const donut=`<div class="it s5 sgw"><div class="sgwh"><b role="heading" aria-level="2">Onboarding phase</b><span>${tot} active of ${bs.length} · furthest phase reached. Separate from SOW stage.</span></div><div class="dn"><svg viewBox="0 0 140 140" width="150" height="150" role="img" aria-label="Brands by phase">${arcs}<text x="70" y="66" text-anchor="middle" font-size="24" font-weight="700" fill="var(--ink)">${tot}</text><text x="70" y="86" text-anchor="middle" font-size="11" fill="var(--muted)">active brands</text></svg>
    <ul class="dnl">${cnt.map(x=>`<li class="${x.n?"":"z"}"><i style="background:var(--g${x.i%7})"></i><span>${x.i+1} ${esc(x.p.name||"")}</span><b>${x.n}</b></li>`).join("")}<li class="sig"><i></i><span>Signed</span><b>${signed}</b></li></ul></div></div>`;
   const one=`<div class="sgfold${sowTopF?" man":""}"><b>Signing order</b> ${sig.length} to sign, ${late} late · <b>Where brands are</b> ${cnt.map(x=>`<span class="dot" style="background:var(--g${x.i%7})"></span>${x.n}`).join(" ")}<button class="btn sm quiet" data-act="sowtop" data-v="">Show ▾</button></div>`;
   return one+`<div class="sgwrap${sowTopF?" folded":""}"><div class="ib strip sstrip two sgone"><button class="sgfoldbtn" data-act="sowtop" data-v="folded" title="Fold" aria-label="Fold signing order and where brands are">⌃</button>${t1.replace('<div class="it s7 tint-b sgn">','<div class="it s7 sgn">')}${donut}</div></div>`}
@@ -2004,7 +2024,7 @@ function vSow(){
   if(sowView==="board")return h+sowBoard();
   const stg=window.__stg||"";const cnt=k=>rows.filter(r=>(r.s.stage||"Not Started")===k).length;
   h+=`<div class="stabs" role="tablist" aria-label="SOW stage">${findBox("sowl",rows.length)}<span class="stlab">SOW stage</span>${[["","All",rows.length]].concat(L("sow_stage").map(k=>[k,k,cnt(k)]).filter(x=>x[2])).map(([v,l,n])=>`<button class="${stg===v?"on":""}" data-act="stg" data-v="${esc(v)}">${esc(l)} <span>${n}</span></button>`).join("")}</div>`;
-  h+=`<div class="tw"><table class="sowl"><thead><tr>${sortTh("sowl","brand","Brand and founder")}${sortTh("sowl","pri","Priority","lpri")}${sortTh("sowl","stage","SOW stage")}${sortTh("sowl","sign","Sign dates")}<th>Documents</th><th>Blocker</th><th>Next steps</th></tr></thead><tbody>`;
+  h+=`<div class="tw"><table class="sowl"><thead><tr>${sortTh("sowl","brand","Brand and founder")}${sortTh("sowl","pri","Priority","lpri")}${sortTh("sowl","stage","SOW stage")}${sortTh("sowl","sign","Sign dates").replace("<th ",`<th title="Red means the date has passed. Days late count from that date." `)}<th>Documents</th><th>Blocker</th><th>Next steps</th></tr></thead><tbody>`;
   const tstep=(lab,d,done)=>{if(!d)return`<div class="tsl"><span class="tsd none"></span><span class="faint">${lab} not set</span></div>`;const n=dayDiff(d);const k=done?"done":n<0?"bad":n<=7?"warn":"ok";
     const g=done?(lab==="Sign"?"Signed":"Done"):n<0?`${-n} day${n===-1?"":"s"} late`:n===0?"today":`${n} day${n===1?"":"s"} left`;return`<div class="tsl"><span class="tsd ${k}"></span><span>${lab} ${esc(fmtD(d,true))}</span><small class="dc ${k}">${g}</small></div>`};
   const pgL=paged("sowl",tsortRows("sowl",(window.__stg||"")?rows.filter(r=>(r.s.stage||"Not Started")===window.__stg):rows,{brand:r=>r.b.name,pri:r=>Number(r.s.priority)||9,stage:r=>L("sow_stage").indexOf(r.s.stage||"Not Started"),sign:r=>r.s.target_sign||"9999"}));for(const{b,s}of pgL.rows){const fz=b.founder_zone||"";const fc=b.founder_country||"";
@@ -2013,6 +2033,7 @@ function vSow(){
     h+=`<tr><td class="lbc" data-act="open" data-kind="sow" data-id="${esc(b.id)}" tabindex="0" role="button" aria-label="Edit ${esc(b.name)} SOW details" title="Click to edit ${esc(b.name)}"><span class="bname">${esc(b.name)}</span>${onHold(b)?` <span class="tag">On hold</span>`:""}<span class="lfe" aria-hidden="true">✎ Edit</span>${who}</td><td class="lpri">${s.priority?`<span class="prib p${esc(String(s.priority))}">P${esc(String(s.priority))}</span>`:`<span class="faint">–</span>`}</td><td>${statusSel("sow",b.id,s.stage||"Not Started",L("sow_stage"),canEdit&&canWrite)}</td>
      <td class="ldt">${tstep("Draft",s.draft_due,signed)}<div class="tsbar"></div>${tstep("Sign",s.target_sign,signed)}</td>
      <td class="ldocs">${sowDocChips(b.id,true)}</td><td class="muted lblk">${s.blocker?`<div class="nsc"><span class="clamp3 xp" tabindex="0" role="button" aria-expanded="false" data-act="xp" data-xk="blk:${esc(b.id)}">${nsFmt(s.blocker,true)}</span></div>`:'<span class="faint">None</span>'}</td><td class="lns">${nsCell(b.id)}</td></tr>`}
+  if(!pgL.rows.length)h+=`<tr><td colspan="7"><div class="empty">${tq.sowl?`No brand matches "${esc(tq.sowl)}". Clear the find box to see every brand.`:"No brands in this SOW stage."}</div></td></tr>`;
   return h+`</tbody></table></div>`+pgL.html}
 function accStrip(){const all=withId(S.access).filter(a=>a.status!=="Not Needed"&&S.brands[a.brand]&&!holdOf(a.brand));const g=all.filter(accGranted).length;const op=all.filter(accOpen);
   const byP={};for(const a of op)byP[a.platform]=(byP[a.platform]||0)+1;const top=Object.entries(byP).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([l,n])=>({l:l.replace(/ (Ads Manager|Seller Central|Business Manager)$/,""),t:l,n}));
@@ -2540,7 +2561,7 @@ function vLeadership(){
 /* infographic tiles: one grid of 12 columns, tiles span by importance; every number has a word and every colour a label */
 const IB={
   tile:(href,cls,inner,label)=>`<a class="it ${cls}" href="#${href}" aria-label="${esc(label)}">${inner}</a>`,
-  head:(t,sub,chip)=>`<span class="ith"><span><b class="itt">${esc(t)}</b>${sub?`<span class="its">${esc(sub)}</span>`:""}</span>${chip?`<span class="itc">${chip}</span>`:""}</span>`,
+  head:(t,sub,chip)=>`<span class="ith"><span><b class="itt" role="heading" aria-level="2">${esc(t)}</b>${sub?`<span class="its">${esc(sub)}</span>`:""}</span>${chip?`<span class="itc">${chip}</span>`:""}</span>`,
   hero:(n,unit,trend)=>`<span class="ithero"><b>${n}</b>${unit?`<span>${esc(unit)}</span>`:""}${trend||""}</span>`,
   gauge(parts,center,sub){const R=70,C=Math.PI*R,tot=parts.reduce((a,x)=>a+x.n,0)||1;let off=0;const gap=parts.filter(x=>x.n).length>1?3:0;
     const arcs=parts.map(x=>{if(!x.n)return"";const len=x.n/tot*C;const a=`<circle r="${R}" cx="90" cy="88" fill="none" stroke="var(--${x.k})" stroke-width="18" stroke-dasharray="${Math.max(0,len-gap)} ${2*Math.PI*R}" stroke-dashoffset="${-off}" transform="rotate(180 90 88)"><title>${esc(x.l+": "+x.n)}</title></circle>`;off+=len;return a}).join("");
@@ -2787,7 +2808,8 @@ function nsCell(bid){const s=S.sow[bid]||{};const lg=nsLog(s);const w=canWrite&&
   const all=lg.map((e,i)=>({e,i}));const lastE=all[all.length-1];const cur=lastE&&!lastE.e.done?lastE:null;/* the newest entry is the live one; older entries are history */const rest=all.filter(x=>!cur||x.i!==cur.i).reverse();
   const doneStamp=e=>e.done?`Done${e.done.by?" by "+e.done.by:""} · ${fmtD(new Date(e.done.at).toISOString().slice(0,10))}`:"";
   const xk=`data-act="xp" data-xk="ns:${esc(bid)}" role="button" aria-expanded="false"`;
-  const head=cur?`<div class="nse"><span class="nss">${esc(nsStamp(cur.e))}</span><span class="clamp2 xp" ${xk}>${nsFmt(cur.e.t,nsImp(cur.e))}</span></div>`
+  const old=cur&&!cur.e.legacy&&cur.e.at?Math.floor((Date.now()-cur.e.at)/864e5):0;
+  const head=cur?`<div class="nse"><span class="nss">${esc(nsStamp(cur.e))}${old>=14?` <span class="nsold" title="No update for ${old} days">${old} days old</span>`:""}</span><span class="clamp2 xp" ${xk}>${nsFmt(cur.e.t,nsImp(cur.e))}</span></div>`
     :lg.length?`<span class="nsall xp" ${xk}>✓ All next steps done</span>`:`<span class="faint">None yet</span>`;
   const hist=false&&rest.length?`<button class="linkb nsmorec" data-act="xp" data-t="+${rest.length} earlier note${rest.length>1?"s":""}">+${rest.length} earlier note${rest.length>1?"s":""}</button><div class="nshist" hidden>${rest.map(({e})=>`<div class="nse${e.done?" isdone":""}"><span class="nss">${esc(nsStamp(e))}${e.done?` · ${esc(doneStamp(e))}`:""}</span><span>${e.done?"✓ ":""}${nsFmt(e.t,nsImp(e))}</span></div>`).join("")}</div>`:"";
   return`<div class="nsc">${head}${hist}

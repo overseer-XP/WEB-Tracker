@@ -58,7 +58,7 @@ function vLeadership(){
 /* infographic tiles: one grid of 12 columns, tiles span by importance; every number has a word and every colour a label */
 const IB={
   tile:(href,cls,inner,label)=>`<a class="it ${cls}" href="#${href}" aria-label="${esc(label)}">${inner}</a>`,
-  head:(t,sub,chip)=>`<span class="ith"><span><b class="itt">${esc(t)}</b>${sub?`<span class="its">${esc(sub)}</span>`:""}</span>${chip?`<span class="itc">${chip}</span>`:""}</span>`,
+  head:(t,sub,chip)=>`<span class="ith"><span><b class="itt" role="heading" aria-level="2">${esc(t)}</b>${sub?`<span class="its">${esc(sub)}</span>`:""}</span>${chip?`<span class="itc">${chip}</span>`:""}</span>`,
   hero:(n,unit,trend)=>`<span class="ithero"><b>${n}</b>${unit?`<span>${esc(unit)}</span>`:""}${trend||""}</span>`,
   gauge(parts,center,sub){const R=70,C=Math.PI*R,tot=parts.reduce((a,x)=>a+x.n,0)||1;let off=0;const gap=parts.filter(x=>x.n).length>1?3:0;
     const arcs=parts.map(x=>{if(!x.n)return"";const len=x.n/tot*C;const a=`<circle r="${R}" cx="90" cy="88" fill="none" stroke="var(--${x.k})" stroke-width="18" stroke-dasharray="${Math.max(0,len-gap)} ${2*Math.PI*R}" stroke-dashoffset="${-off}" transform="rotate(180 90 88)"><title>${esc(x.l+": "+x.n)}</title></circle>`;off+=len;return a}).join("");

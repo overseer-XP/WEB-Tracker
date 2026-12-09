@@ -1299,3 +1299,23 @@ main[data-page=sow] table.sowl tr:hover .nsacts,main[data-page=sow] table.sowl t
 main[data-page=sow] table.sowl tr:hover .btn.nsb,main[data-page=sow] table.sowl tr:focus-within .btn.nsb{color:var(--vb-ink,var(--ink))!important}
 .btn.nsb:hover,.btn.nsb:focus-visible{border-color:var(--accent)!important;color:var(--accent)!important}
 @media (hover:none){main[data-page=sow] table.sowl tr .nsacts{opacity:1}}
+
+/* ---- p76 polish ---- */
+::selection{background:color-mix(in srgb,var(--accent) 26%,transparent)}
+.nav a.on,.blink.on,.rsub a.on{box-shadow:none!important}
+.nav a.on svg,.blink.on svg{color:var(--ember)}
+.nsold{display:inline-block;margin-left:4px;padding:0 6px;border-radius:6px;font-size:11.5px;font-weight:600;color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,transparent)}
+main[data-page=sow] td.lbc .lfd .linkb{font-size:12.5px;font-weight:500;color:var(--vb-mute,var(--muted));text-decoration:none}
+main[data-page=sow] td.lbc .lfd .linkb:hover,main[data-page=sow] td.lbc .lfd .linkb:focus-visible{color:var(--accent);text-decoration:underline}
+main[data-page=sow] .sgn ol.sgl li .sgn-d,main[data-page=sow] .sgn ol.sgl li .sgn-r{font-variant-numeric:tabular-nums}
+@media (max-width:900px){
+ main[data-page=sow] .ib.sgone{grid-template-columns:minmax(0,1fr)!important}
+ main[data-page=sow] .ib.sgone>.it{grid-column:1/-1!important;padding:16px!important}
+ main[data-page=sow] .sgone .ith{flex-wrap:wrap;gap:8px}
+ main[data-page=sow] .sgn ol.sgl li{grid-template-columns:92px minmax(0,1fr)!important;row-gap:2px!important}
+ main[data-page=sow] .sgn ol.sgl li .sgn-d{grid-column:2}
+ main[data-page=sow] .sgn ol.sgl li .sgn-r{display:block!important}
+ main[data-page=sow] .sgn ol.sgl li .bname{text-align:left;justify-self:start;max-width:100%}
+ main[data-page=sow] .sgone .sgn .ith{padding-right:34px}
+ main[data-page=sow] .sgw .dn{flex-wrap:wrap;justify-content:center}
+}

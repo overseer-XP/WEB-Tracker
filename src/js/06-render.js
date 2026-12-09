@@ -105,5 +105,5 @@ function renderMain(){
   m.innerHTML=ro+(v==="leadership"?vLeadership():v==="brand"?vBrand(route.id):v==="mine"?vMine():v==="sow"?vSow():v==="access"?vAccess():v==="bp"?vBp():v==="settings"?vSettings():v==="org"?vOrg():v==="client"?(pageOn("brand","founder")&&(canEdit||pageRule("brand","founder")==="everyone")?vClient(route.id):vMine()):vOverview());if(window.__afterMain)window.__afterMain.forEach(f=>{try{f()}catch(e){}});
 }
 function canChangeTask(t){if(!canWrite)return false;if(canEdit)return true;return isPerson(t.owner,me)||(t.support||[]).some(x=>isPerson(x,me))}
-function statusSel(kind,id,val,list,enabled,extra){return`<select class="ps ${cls(val)}" data-act="status" data-kind="${kind}" data-id="${esc(id)}" ${extra||""} ${enabled?"":"disabled"} aria-label="Status">${opts(list,val,false)}</select>`}
+function statusSel(kind,id,val,list,enabled,extra){return`<select class="ps ${cls(val)}" data-act="status" data-kind="${kind}" data-id="${esc(id)}" ${extra||""} ${enabled?"":"disabled"} aria-label="${kind==="sow"?"SOW stage":"Status"}">${opts(list,val,false)}</select>`}
 
