@@ -101,7 +101,7 @@ function clockHtml(){const zs=clockZones();const me0=tzNow();return`<div class="
 function boardDrawerBody(bid,path){
   const [gi,ci]=String(path).split(".").map(Number);const g=boardCols()[gi];const c=g&&g.cols[ci];if(!c)return null;
   let body=`<p class="muted w" style="grid-column:1/-1;margin:0">${esc(bname(bid))} · ${esc(g.name)}</p>`;
-  if(c.sow_stage){const s=S.sow[bid]||{};body+=`<div class="w" style="grid-column:1/-1"><p>Shown as Done when the SOW stage is ${esc((c.sow_stage.done||[]).join(" or "))}.</p>${statusSel("sow",bid,s.stage||"Not Started",L("sow_stage"),canEdit&&canWrite)}</div>`;return{title:c.label,body}}
+  if(c.sow_stage){const s=S.sow[bid]||{};body+=`<div class="w" style="grid-column:1/-1"><p>Shown as Done when the SOW stage is ${esc((c.sow_stage.done||[]).join(" or "))}.</p>${statusSel("sow",bid,s.stage||"Not Started",L("sow_stage"),canWrite)}</div>`;return{title:c.label,body}}
   const st=(c.steps||[]).map(code=>S.steps[code]).filter(Boolean);
   if(!st.length)return{title:c.label,body:body+`<p class="w" style="grid-column:1/-1">No onboarding steps are linked to this column yet.</p>`};
   body+=`<div class="w" style="grid-column:1/-1">${st.map(s=>{const v=stepState(bid,s.code).status||"Not Started";

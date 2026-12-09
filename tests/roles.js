@@ -26,7 +26,7 @@ const res = []; const check = (who, what, ok, d = '') => res.push([ok ? 'OK  ' :
   const notOwn = await p.$$eval('main .kc', cs => { const c = cs.find(x => ![...x.querySelectorAll('.av')].some(a => (a.title || '').startsWith('Cat '))); return c ? c.getAttribute('draggable') : null });
   if (notOwn !== null) check('Member', 'Cannot move someone else\'s card', notOwn === 'false');
   await go(p, 'sow'); await p.click('[data-act=sowview][data-v=list]'); await p.waitForTimeout(150);
-  check('Member', 'SOW stage picker is read-only', await p.$eval('select[data-kind=sow]', e => e.disabled));
+  check('Member', 'Can change the SOW stage', await p.$eval('select[data-kind=sow]', e => !e.disabled));
   check('Member', 'No script errors', p.errs.length === 0, p.errs.join(' | '));
   await p.close();
 
