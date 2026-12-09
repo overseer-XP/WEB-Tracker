@@ -1323,6 +1323,12 @@ main[data-page=sow] .sgn ol.sgl li .sgn-d,main[data-page=sow] .sgn ol.sgl li .sg
  main[data-page=sow] .sgone .sgn .ith{padding-right:34px}
  main[data-page=sow] .sgw .dn{flex-wrap:wrap;justify-content:center}
 }
+
+/* ---- p77: lateness truth ---- */
+main[data-page=sow] .sgn ol.sgl{max-height:none!important;overflow:visible!important}
+.sgmore{margin-top:8px;align-self:flex-start;background:transparent;border:1px solid var(--vb-line,var(--line2));border-radius:8px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;color:var(--bad);cursor:pointer}
+.sgmore:hover,.sgmore:focus-visible{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,transparent)}
+.nsnone{display:inline-block;font-size:13px;font-weight:600;color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,transparent);border-radius:6px;padding:2px 8px}
 </style>
 
 <div class="app">
@@ -2004,10 +2010,10 @@ function closePop(){const el=$("#pop");if(el)el.remove();pop=null}
 function sowStrip(bs){const sowTopF=ls.get("vt-sowtop")==="folded";const xs=bs.filter(b=>!onHold(b));
   const m1=new Date(today().getFullYear(),today().getMonth()+1,1);
   const sig=xs.map(b=>({b,s:S.sow[b.id]||{}})).filter(x=>x.s.stage!=="Signed"&&parseD(x.s.target_sign)&&parseD(x.s.target_sign)<m1).sort((x,y)=>String(x.s.target_sign).localeCompare(String(y.s.target_sign)));
-  const late=sig.filter(x=>dayDiff(x.s.target_sign)<0).length;const SGP=999;const sgPages=Math.max(1,Math.ceil(sig.length/SGP));const sgPage=Math.min(sgPages,Math.max(1,(window.__sgp||1)));const show=sig.slice((sgPage-1)*SGP,sgPage*SGP);
+  const late=sig.filter(x=>dayDiff(x.s.target_sign)<0).length;const SGP=999;const sgPages=1;const sgPage=1;const SGN=7;const sgAll=!!window.__sgall;const show=sgAll?sig:sig.slice(0,SGN);const sgMore=sig.length-show.length;
   const rel=n=>n<0?`${-n} day${n===-1?"":"s"} late`:n===0?"Today":n===1?"Tomorrow":`In ${n} days`;
   const t1=`<div class="it s7 tint-b sgn">${IB.head("Signing order",`Most late first, then due this month`,sig.length?`${late?`<b class="sglate">${late} late</b> · `:""}${sig.length} to sign`:"")}
-   ${show.length?`<ol class="sgl">${show.map((x,k)=>{const n=dayDiff(x.s.target_sign);return`<li class="${n<0?"late":n<=7?"soon":""}"><span class="sgn-r">${rel(n)}</span><a class="bname" href="#${brandHash(x.b.id,"sow")}">${esc(x.b.name)}</a><span class="sgn-d">target ${esc(fmtD(x.s.target_sign,true))}</span></li>`}).join("")}</ol>${sgPages>1?`<div class="sgpg"><span class="faint">${(sgPage-1)*SGP+1} to ${Math.min(sig.length,sgPage*SGP)} of ${sig.length}</span><button data-act="sgpg" data-v="${sgPage-1}" aria-label="Previous" ${sgPage<=1?"disabled":""}>‹</button>${Array.from({length:sgPages},(_,i)=>`<button data-act="sgpg" data-v="${i+1}" class="${i+1===sgPage?"on":""}" aria-current="${i+1===sgPage}">${i+1}</button>`).join("")}<button data-act="sgpg" data-v="${sgPage+1}" aria-label="Next" ${sgPage>=sgPages?"disabled":""}>›</button></div>`:""}`:`<span class="itx faint">Nothing due to sign this month.</span>`}</div>`;
+   ${show.length?`<ol class="sgl">${show.map((x,k)=>{const n=dayDiff(x.s.target_sign);return`<li class="${n<0?"late":n<=7?"soon":""}"><span class="sgn-r">${rel(n)}</span><a class="bname" href="#${brandHash(x.b.id,"sow")}">${esc(x.b.name)}</a><span class="sgn-d">target ${esc(fmtD(x.s.target_sign,true))}</span></li>`}).join("")}</ol>${sig.length>SGN?`<button class="sgmore" data-act="sgall" aria-expanded="${sgAll}">${sgAll?"Show fewer":`Show ${sgMore} more ${sig.slice(SGN).some(x=>dayDiff(x.s.target_sign)<0)?"late":"to sign"}`}</button>`:""}${sgPages>1?`<div class="sgpg"><span class="faint">${(sgPage-1)*SGP+1} to ${Math.min(sig.length,sgPage*SGP)} of ${sig.length}</span><button data-act="sgpg" data-v="${sgPage-1}" aria-label="Previous" ${sgPage<=1?"disabled":""}>‹</button>${Array.from({length:sgPages},(_,i)=>`<button data-act="sgpg" data-v="${i+1}" class="${i+1===sgPage?"on":""}" aria-current="${i+1===sgPage}">${i+1}</button>`).join("")}<button data-act="sgpg" data-v="${sgPage+1}" aria-label="Next" ${sgPage>=sgPages?"disabled":""}>›</button></div>`:""}`:`<span class="itx faint">Nothing due to sign this month.</span>`}</div>`;
   const ps=phases();const far=bid=>{let k=-1;ps.forEach((p,i)=>{if(p.steps.some(s=>{const v=stepState(bid,s.code).status;return v==="Done"||v==="In Progress"}))k=i});return k};
   const cnt=ps.map((p,i)=>({p,i,n:xs.filter(b=>far(b.id)===i).length}));const signed=xs.filter(b=>(S.sow[b.id]||{}).stage==="Signed").length;const mx=Math.max(1,...cnt.map(x=>x.n));
   const t2=`<div class="phstrip" role="group" aria-label="Where brands are"><span class="phl">Where brands are <small>furthest phase reached</small></span>${cnt.map(x=>`<span class="phs g${x.i%7}" title="${esc((x.i+1)+" "+(x.p.name||"")+": "+x.n+" brands")}"><b>${x.n}</b>${x.i+1} ${esc(x.p.name||"")}</span>`).join("")}<span class="phl r">${signed} signed</span></div>`;
@@ -2805,12 +2811,12 @@ function nsFmt(s,imp){s=String(s||"");if(imp)s=s.replace(/\s+\/(?=\s|$)/g,"\n");
   lines.forEach((x,i)=>{if(!x)return;if(isHead(x,i)){close();out+=`<b class="nfh">${esc(x)}</b>`;return}
     if(!inList){out+=`<ul class="nfl">`;inList=true}out+=`<li>${esc(x.replace(/^[-•*]\s+/,""))}</li>`});close();return`<span class="nf">${out}</span>`}
 function nsCell(bid){const s=S.sow[bid]||{};const lg=nsLog(s);const w=canWrite&&S.sow[bid];
-  const all=lg.map((e,i)=>({e,i}));const lastE=all[all.length-1];const cur=lastE&&!lastE.e.done?lastE:null;/* the newest entry is the live one; older entries are history */const rest=all.filter(x=>!cur||x.i!==cur.i).reverse();
+  const all=lg.map((e,i)=>({e,i}));const cur=all.slice().reverse().find(x=>!x.e.done)||null;const sw=S.sow[bid]||{};const lateB=sw.stage!=="Signed"&&sw.target_sign&&dayDiff(sw.target_sign)<0;/* the newest entry is the live one; older entries are history */const rest=all.filter(x=>!cur||x.i!==cur.i).reverse();
   const doneStamp=e=>e.done?`Done${e.done.by?" by "+e.done.by:""} · ${fmtD(new Date(e.done.at).toISOString().slice(0,10))}`:"";
   const xk=`data-act="xp" data-xk="ns:${esc(bid)}" role="button" aria-expanded="false"`;
   const old=cur&&!cur.e.legacy&&cur.e.at?Math.floor((Date.now()-cur.e.at)/864e5):0;
   const head=cur?`<div class="nse"><span class="nss">${esc(nsStamp(cur.e))}${old>=14?` <span class="nsold" title="No update for ${old} days">${old} days old</span>`:""}</span><span class="clamp2 xp" ${xk}>${nsFmt(cur.e.t,nsImp(cur.e))}</span></div>`
-    :lg.length?`<span class="nsall xp" ${xk}>✓ All next steps done</span>`:`<span class="faint">None yet</span>`;
+    :lateB?`<span class="nsnone">No open next step. This brand is late, add one.</span>`:lg.length?`<span class="nsall xp" ${xk}>✓ All next steps done</span>`:`<span class="faint">None yet</span>`;
   const hist=false&&rest.length?`<button class="linkb nsmorec" data-act="xp" data-t="+${rest.length} earlier note${rest.length>1?"s":""}">+${rest.length} earlier note${rest.length>1?"s":""}</button><div class="nshist" hidden>${rest.map(({e})=>`<div class="nse${e.done?" isdone":""}"><span class="nss">${esc(nsStamp(e))}${e.done?` · ${esc(doneStamp(e))}`:""}</span><span>${e.done?"✓ ":""}${nsFmt(e.t,nsImp(e))}</span></div>`).join("")}</div>`:"";
   return`<div class="nsc">${head}${hist}
    <div class="row nsact">${w?`<button class="btn sm nsb" data-act="sow-ns" data-id="${esc(bid)}"><span aria-hidden="true">+</span> Add update</button>`:""}${w&&cur?`<button class="btn sm nsb nsbd" data-act="ns-done" data-id="${esc(bid)}" data-i="${cur.i}" title="Mark this next step done">✓ Done</button>`:""}</div></div>`}
@@ -3312,6 +3318,7 @@ document.addEventListener("click",e=>{
     const label="Pages: "+((g==="menu"?PAGE_MENU:PAGE_BRAND).find(x=>x[0]===a.dataset.k)||[0,a.dataset.k])[1]+" "+a.dataset.v;if(S.config.pages)save("config","pages",{[g]:next[g]},label);else create("config","pages",next,label)}
   else if(act==="sowtop"){ls.set("vt-sowtop",a.dataset.v);const m=$("#main");if(!a.dataset.v&&m&&$(".sgfold.pin"))m.scrollTop=0;render()}
   else if(act==="sgpg"){window.__sgp=+a.dataset.v;render()}
+  else if(act==="sgall"){window.__sgall=!window.__sgall;render()}
   else if(act==="founder-geo"){const id=a.dataset.id;const b=S.brands[id];if(!b)return;
     formBox("Founder location · "+b.name,`<div class="f"><label for="n-fc">Country</label><input id="n-fc" name="country" value="${esc(b.founder_country||"")}" placeholder="For example: United Kingdom"></div><div class="f"><label for="n-fz">Time zone</label><select id="n-fz" name="zone"><option value="">Pick a time zone</option>${tzList().map(z=>`<option ${z===b.founder_zone?"selected":""}>${esc(z)}</option>`).join("")}</select></div>`,"Save",v=>{save("brands",id,{founder_country:(v.country||"").trim(),founder_zone:v.zone||""},b.name+" founder location")})}
   else if(act==="nt-more"){const n=a.previousElementSibling;if(n){n.classList.toggle("open");a.textContent=n.classList.contains("open")?"Less":"More"}}

@@ -1319,3 +1319,9 @@ main[data-page=sow] .sgn ol.sgl li .sgn-d,main[data-page=sow] .sgn ol.sgl li .sg
  main[data-page=sow] .sgone .sgn .ith{padding-right:34px}
  main[data-page=sow] .sgw .dn{flex-wrap:wrap;justify-content:center}
 }
+
+/* ---- p77: lateness truth ---- */
+main[data-page=sow] .sgn ol.sgl{max-height:none!important;overflow:visible!important}
+.sgmore{margin-top:8px;align-self:flex-start;background:transparent;border:1px solid var(--vb-line,var(--line2));border-radius:8px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;color:var(--bad);cursor:pointer}
+.sgmore:hover,.sgmore:focus-visible{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,transparent)}
+.nsnone{display:inline-block;font-size:13px;font-weight:600;color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,transparent);border-radius:6px;padding:2px 8px}

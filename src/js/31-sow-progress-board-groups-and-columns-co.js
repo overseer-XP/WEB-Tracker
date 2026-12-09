@@ -76,12 +76,12 @@ function nsFmt(s,imp){s=String(s||"");if(imp)s=s.replace(/\s+\/(?=\s|$)/g,"\n");
   lines.forEach((x,i)=>{if(!x)return;if(isHead(x,i)){close();out+=`<b class="nfh">${esc(x)}</b>`;return}
     if(!inList){out+=`<ul class="nfl">`;inList=true}out+=`<li>${esc(x.replace(/^[-•*]\s+/,""))}</li>`});close();return`<span class="nf">${out}</span>`}
 function nsCell(bid){const s=S.sow[bid]||{};const lg=nsLog(s);const w=canWrite&&S.sow[bid];
-  const all=lg.map((e,i)=>({e,i}));const lastE=all[all.length-1];const cur=lastE&&!lastE.e.done?lastE:null;/* the newest entry is the live one; older entries are history */const rest=all.filter(x=>!cur||x.i!==cur.i).reverse();
+  const all=lg.map((e,i)=>({e,i}));const cur=all.slice().reverse().find(x=>!x.e.done)||null;const sw=S.sow[bid]||{};const lateB=sw.stage!=="Signed"&&sw.target_sign&&dayDiff(sw.target_sign)<0;/* the newest entry is the live one; older entries are history */const rest=all.filter(x=>!cur||x.i!==cur.i).reverse();
   const doneStamp=e=>e.done?`Done${e.done.by?" by "+e.done.by:""} · ${fmtD(new Date(e.done.at).toISOString().slice(0,10))}`:"";
   const xk=`data-act="xp" data-xk="ns:${esc(bid)}" role="button" aria-expanded="false"`;
   const old=cur&&!cur.e.legacy&&cur.e.at?Math.floor((Date.now()-cur.e.at)/864e5):0;
   const head=cur?`<div class="nse"><span class="nss">${esc(nsStamp(cur.e))}${old>=14?` <span class="nsold" title="No update for ${old} days">${old} days old</span>`:""}</span><span class="clamp2 xp" ${xk}>${nsFmt(cur.e.t,nsImp(cur.e))}</span></div>`
-    :lg.length?`<span class="nsall xp" ${xk}>✓ All next steps done</span>`:`<span class="faint">None yet</span>`;
+    :lateB?`<span class="nsnone">No open next step. This brand is late, add one.</span>`:lg.length?`<span class="nsall xp" ${xk}>✓ All next steps done</span>`:`<span class="faint">None yet</span>`;
   const hist=false&&rest.length?`<button class="linkb nsmorec" data-act="xp" data-t="+${rest.length} earlier note${rest.length>1?"s":""}">+${rest.length} earlier note${rest.length>1?"s":""}</button><div class="nshist" hidden>${rest.map(({e})=>`<div class="nse${e.done?" isdone":""}"><span class="nss">${esc(nsStamp(e))}${e.done?` · ${esc(doneStamp(e))}`:""}</span><span>${e.done?"✓ ":""}${nsFmt(e.t,nsImp(e))}</span></div>`).join("")}</div>`:"";
   return`<div class="nsc">${head}${hist}
    <div class="row nsact">${w?`<button class="btn sm nsb" data-act="sow-ns" data-id="${esc(bid)}"><span aria-hidden="true">+</span> Add update</button>`:""}${w&&cur?`<button class="btn sm nsb nsbd" data-act="ns-done" data-id="${esc(bid)}" data-i="${cur.i}" title="Mark this next step done">✓ Done</button>`:""}</div></div>`}

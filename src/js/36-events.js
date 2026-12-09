@@ -133,6 +133,7 @@ document.addEventListener("click",e=>{
     const label="Pages: "+((g==="menu"?PAGE_MENU:PAGE_BRAND).find(x=>x[0]===a.dataset.k)||[0,a.dataset.k])[1]+" "+a.dataset.v;if(S.config.pages)save("config","pages",{[g]:next[g]},label);else create("config","pages",next,label)}
   else if(act==="sowtop"){ls.set("vt-sowtop",a.dataset.v);const m=$("#main");if(!a.dataset.v&&m&&$(".sgfold.pin"))m.scrollTop=0;render()}
   else if(act==="sgpg"){window.__sgp=+a.dataset.v;render()}
+  else if(act==="sgall"){window.__sgall=!window.__sgall;render()}
   else if(act==="founder-geo"){const id=a.dataset.id;const b=S.brands[id];if(!b)return;
     formBox("Founder location · "+b.name,`<div class="f"><label for="n-fc">Country</label><input id="n-fc" name="country" value="${esc(b.founder_country||"")}" placeholder="For example: United Kingdom"></div><div class="f"><label for="n-fz">Time zone</label><select id="n-fz" name="zone"><option value="">Pick a time zone</option>${tzList().map(z=>`<option ${z===b.founder_zone?"selected":""}>${esc(z)}</option>`).join("")}</select></div>`,"Save",v=>{save("brands",id,{founder_country:(v.country||"").trim(),founder_zone:v.zone||""},b.name+" founder location")})}
   else if(act==="nt-more"){const n=a.previousElementSibling;if(n){n.classList.toggle("open");a.textContent=n.classList.contains("open")?"Less":"More"}}
