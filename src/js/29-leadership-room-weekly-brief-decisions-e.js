@@ -12,16 +12,17 @@ function escTitle(kind,ref,code){if(kind==="task")return(S.tasks[ref]||{}).title
 const escBrand=(kind,ref)=>kind==="task"?(S.tasks[ref]||{}).brand:kind==="access"?(S.access[ref]||{}).brand:kind==="camp"?(S.camps[ref]||{}).brand:ref;
 function escButton(kind,ref,code){if(!canWrite)return"";const e=escFor(kind,ref,code);
   if(e)return`<span class="tag warn" title="${esc(e.ask)}">With leadership since ${esc(fmtD(new Date(e.at).toISOString().slice(0,10)))}</span>`;
-  const pr=withId(S.esc).find(x=>x.state==="Proposed"&&x.kind===kind&&x.ref===ref&&(x.code||"")===(code||""));
-  if(pr)return`<span class="tag" title="${esc(pr.ask)}">Waiting for ${esc(pr.lead||"a lead")} to escalate</span>`;
-  return canEscalate(me)?`<button class="btn" data-act="escalate" data-kind="${kind}" data-id="${esc(ref)}" data-code="${esc(code||"")}">Needs leadership</button>`:`<button class="btn" data-act="escalate" data-kind="${kind}" data-id="${esc(ref)}" data-code="${esc(code||"")}">Ask a lead to escalate</button>`}
+  const pr=escLive().find(x=>x.kind===kind&&x.ref===ref&&(x.code||"")===(code||""));
+  if(pr)return`<span class="tag" title="${esc(escTrail(pr)+": "+pr.ask)}">Escalated, with ${esc(pr.lead||"a lead")}</span>`;
+  if(me&&me===escTop())return"";
+  return`<button class="btn" data-act="escalate" data-kind="${kind}" data-id="${esc(ref)}" data-code="${esc(code||"")}">Escalate</button>`}
 /* gates that are ready for a leadership decision: every earlier required step is done */
 function readyGates(){const out=[];
   for(const b of brandList()){if(isInternal(b)||onHold(b))continue;
     for(const s of stepsSorted()){if(!s.is_gate)continue;const st=stepState(b.id,s.code);if(["Done","N/A"].includes(st.status))continue;
       if(!gateBlock(b.id,s.code)&&!st.sent_back)out.push({b,s,st});break}}
   return out}
-function leaderCount(){return isLeader(me)?openEsc().length+readyGates().length:0}
+function leaderCount(){return isLeader(me)?openEsc().length+readyGates().length+escLive().filter(e=>e.state==="Final"&&isPerson(e.lead,me)).length:0}
 function vLeadership(){
   const bs=brandList();const R={};bs.forEach(b=>R[b.id]=roll(b.id));const n=portfolioNumbers(bs,R);keepSnapshot(n);const prev=reviewBase();
   const lr=lastReview();const gates=readyGates();const escs=openEsc().sort((a,b)=>priRank(a)-priRank(b)||String(a.due||"9").localeCompare(String(b.due||"9"))||a.at-b.at);
@@ -40,13 +41,14 @@ function vLeadership(){
   const ASK={"Blocked":"Help unblock it, or agree a workaround","Past SOW target":"Agree a new sign date, or push the client","Chase founder":"Use the founder relationship to get access shared","Stage mismatch":"Confirm which stage is right"};
   const P={};P.attention=`<p class="hint2">The top problems across active brands, with the cause, the owner, the next step and what is asked of you.</p>`+(att.length?`<div class="excs">${att.map(x=>`<div class="exc"><div class="row" style="gap:8px"><span class="pill ${x.kind==="Blocked"||x.kind==="Past SOW target"?"s-bad":"s-warn"}">${esc(x.kind)}</span><a class="bname" href="#brand-${esc(x.b.id)}">${esc(x.b.name)}</a><span class="grow"></span><button class="btn sm" data-act="att-go" data-id="${esc(x.b.id)}" data-tab="${esc(x.tab)}">Open ${esc((SECT[x.tab]||"brand").toLowerCase())}</button>${canWrite&&x.b.lead?`<button class="btn sm" data-act="ask-lead" data-id="${esc(x.b.id)}">Ask ${esc(x.b.lead)}</button>`:""}</div>
     <dl class="excd"><dt>Cause</dt><dd>${esc(x.text)}</dd><dt>Owner</dt><dd>${esc(x.b.lead||"No brand lead")}</dd><dt>Next step</dt><dd>${x.b.next_step?esc(x.b.next_step):`<span class="faint">Not written</span>`}</dd><dt>Ask</dt><dd><b>${esc(ASK[x.kind]||"Decide the next step")}</b></dd></dl></div>`).join("")}</div>`:`<div class="tw"><div class="empty">No exceptions. Every active brand is on track.</div></div>`);
-  P.decisions=`<p class="hint2">Escalations from the team, then gate steps where every earlier step is done. Agreeing a gate marks it Done with your name. Sending something back asks for a reason, which reaches the person by @mention.</p>`;
+  P.decisions=`<p class="hint2">Escalations that came up the reporting line, then gate steps where every earlier step is done. Agreeing a gate marks it Done with your name. Sending something back asks for a reason, which reaches the person by @mention.</p>`;
   P.decisions+=escs.length||gates.length?`<div class="decs">${escs.map(e=>{const late=e.due&&dayDiff(e.due)<0;return`<div class="dec"><div class="dk">${e.priority?`<span class="tag ${priRank(e)===0?"bad":priRank(e)===1?"warn":""}">${esc(e.priority)}</span>`:""}<span class="tag warn">Escalated</span><a class="bname" href="#brand-${esc(e.brand)}">${esc(bname(e.brand))}</a> · ${esc(escTitle(e.kind,e.ref,e.code))}</div>
-     <div class="dq">${esc(e.ask)}</div><div class="faint" style="font-size:12.5px">${esc(e.by||"Someone")}, ${esc(agoText(e.at))}${e.due?` · needed by <span class="${late?"hot":""}">${esc(fmtD(e.due,true))}</span>`:""}</div>
-     <div class="row da2"><button class="btn sm quiet" data-act="esc-open" data-id="${esc(e._id)}">Open item</button><span class="grow"></span>${canWrite?`<button class="btn sm" data-act="esc-decide" data-id="${esc(e._id)}" data-v="Sent back">Send back</button><button class="btn sm pri" data-act="esc-decide" data-id="${esc(e._id)}" data-v="Agreed">Agree</button>`:""}</div></div>`}).join("")}
+     <div class="dq">${esc(e.ask)}</div><div class="escp">${esc(escTrail(e))}</div><div class="faint" style="font-size:12.5px">${esc(e.by||"Someone")}, ${esc(agoText(e.at))}${e.due?` · needed by <span class="${late?"hot":""}">${esc(fmtD(e.due,true))}</span>`:""}</div>
+     <div class="row da2"><button class="btn sm quiet" data-act="esc-open" data-id="${esc(e._id)}">Open item</button><span class="grow"></span>${canWrite?`<button class="btn sm" data-act="esc-decide" data-id="${esc(e._id)}" data-v="Sent back">Send back</button>${escTop()&&me!==escTop()?`<button class="btn sm" data-act="esc-top" data-id="${esc(e._id)}">Send to ${esc(escTop())}</button>`:""}<button class="btn sm pri" data-act="esc-decide" data-id="${esc(e._id)}" data-v="Agreed">Agree</button>`:""}</div></div>`}).join("")}
    ${gates.map(({b,s,st})=>`<div class="dec"><div class="dk"><span class="tag">Gate</span><a class="bname" href="#brand-${esc(b.id)}">${esc(b.name)}</a> · ${esc(s.code)} ${esc(s.name)}</div><div class="dq">Every earlier step in ${esc(s.phase_name||"this phase")} is done. Ready to sign off.</div><div class="faint" style="font-size:12.5px">${st.owner?"Owner "+esc(st.owner):"No owner"}${st.link?` · <a href="${esc(st.link)}" target="_blank" rel="noopener">Open ${esc(s.doc_label||"document")}</a>`:""}</div>
      <div class="row da2"><button class="btn sm quiet" data-act="open" data-kind="step" data-id="${esc(b.id)}" data-code="${esc(s.code)}">Open step</button><span class="grow"></span>${canWrite?`<button class="btn sm" data-act="gate-back" data-id="${esc(b.id)}" data-code="${esc(s.code)}">Send back</button><button class="btn sm pri" data-act="gate-ok" data-id="${esc(b.id)}" data-code="${esc(s.code)}">Sign off</button>`:""}</div></div>`).join("")}</div>`:`<div class="tw"><div class="empty">Nothing is waiting for a decision.</div></div>`;
-  const done=withId(S.esc).filter(e=>e.state!=="Open"&&S.brands[e.brand]).sort((a,b)=>(b.decided_at||0)-(a.decided_at||0)).slice(0,8);
+  const finals=escLive().filter(e=>e.state==="Final");if(finals.length)P.decisions+=`<details class="recent" open><summary>With ${esc(escTop()||"the top")} (${finals.length})</summary>${finals.map(e=>`<div class="rd"><span class="tag warn">Sent up</span><b>${esc(bname(e.brand))}</b> · ${esc(e.title)}<span class="faint"> · ${esc(escTrail(e))}</span></div>`).join("")}</details>`;
+  const done=withId(S.esc).filter(e=>escDoneStates.includes(e.state)&&S.brands[e.brand]).sort((a,b)=>(b.decided_at||0)-(a.decided_at||0)).slice(0,8);
   if(done.length)P.decisions+=`<details class="recent"><summary>Recently decided (${done.length})</summary>${done.map(e=>`<div class="rd"><span class="tag ${e.state==="Agreed"?"ok":"warn"}">${esc(e.state)}</span><b>${esc(bname(e.brand))}</b> · ${esc(e.kind==="gate"?escTitle("step","",e.code):escTitle(e.kind,e.ref,e.code))}<span class="faint"> · ${esc(e.decided_by||"")}, ${esc(agoText(e.decided_at))}${e.decision?": "+esc(e.decision):""}</span></div>`).join("")}</details>`;
   P.onboarding=`<p class="hint2">Where each brand is on the Road to SOW. A brand sits in the first phase that still has open required steps. The number on each phase is how many brands are in it.</p>`+phaseLane(onb,R);
   P.live=liveLane(live,R,bs);
@@ -157,7 +159,7 @@ function launchCalendar(items){
   if(nod.length)h+=`<p class="hint2">${nod.length} campaign${nod.length>1?"s have":" has"} no launch or end date, so ${nod.length>1?"they are":"it is"} not on the calendar: ${nod.map(c=>`<button class="linkb" data-act="go-camp" data-id="${esc(c._id)}">${esc(bname(c.brand))} · ${esc(c.name)}</button>`).join(", ")}</p>`;
   return h}
 async function decideEsc(id,state,note){const e=S.esc[id];if(!e)return;
-  await save("esc",id,{state,decision:note||"",decided_by:me||"",decided_at:Date.now()},"Decision on "+escTitle(e.kind,e.ref,e.code));
+  await save("esc",id,{state,decision:note||"",decided_by:me||"",decided_at:Date.now(),trail:escStep(e,state,note)},"Decision on "+escTitle(e.kind,e.ref,e.code));
   const who=e.by&&activePeople().includes(e.by)?"@"+e.by+" ":"";
-  const c={brand:e.brand,text:`${who}Leadership ${state==="Agreed"?"agreed":"sent back"} "${escTitle(e.kind,e.ref,e.code)}"${note?": "+note:""}`,by:me||"",at:Date.now(),mentions:e.by?[e.by]:[]};if(e.kind==="task")c.task=e.ref;create("comments",null,c,"Leadership decision")}
+  const c={brand:e.brand,text:`${who}${e.state==="Final"?(me||"Leadership"):"Leadership"} ${state==="Agreed"?"agreed":"sent back"} "${escTitle(e.kind,e.ref,e.code)}"${note?": "+note:""}`,by:me||"",at:Date.now(),mentions:e.by?[e.by]:[]};if(e.kind==="task")c.task=e.ref;create("comments",null,c,"Leadership decision")}
 

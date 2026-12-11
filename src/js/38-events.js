@@ -70,15 +70,22 @@ document.addEventListener("click",e=>{
   else if(act==="camp"){go(campHash(route.id,a.dataset.id));setTimeout(toSection,30)}
   else if(act==="lead-jump"){const el=document.getElementById(a.dataset.to);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}
   else if(act==="escalate"){const kind=a.dataset.kind,ref=a.dataset.id,code=a.dataset.code||"";if(!me){toast("Pick your name first (Which one is you?).");return}
-    const direct=canEscalate(me);const leads=escLeads();if(!direct&&!leads.length){toast("No lead can escalate yet. Ask an admin to tick Can escalate in Settings, People.");return}
-    formBox((direct?"Needs leadership: ":"Ask a lead to escalate: ")+escTitle(kind,ref,code),`<div class="f"><label for="n-ask">What do you need from leadership?</label><textarea id="n-ask" name="ask" required placeholder="For example: approve extra budget, call the founder, agree a new date"></textarea></div>
-      ${ESC_PRI().length?`<div class="f"><label for="n-pri">Priority</label><select id="n-pri" name="priority" required>${opts(ESC_PRI(),"",true)}</select></div>`:""}<div class="f"><label for="n-due">Needed by</label><input id="n-due" name="due" type="date" required></div>
-      ${direct?"":`<div class="f"><label for="n-lead">Which lead should send it?</label><select id="n-lead" name="lead" required>${opts(leads,"",true)}</select></div>`}`,direct?"Send to leadership":"Send to the lead",
-      v=>{if(!v.ask){toast("Say what you need.");return false}if(ESC_PRI().length&&!v.priority){toast("Pick a priority.");return false}if(!v.due){toast("Say when it is needed by.");return false}if(!direct&&!v.lead){toast("Pick a lead.");return false}
-        const rec={brand:escBrand(kind,ref),kind,ref,code,title:escTitle(kind,ref,code),ask:v.ask,priority:v.priority||"",due:v.due,by:me,at:Date.now(),state:direct?"Open":"Proposed"};if(!direct)rec.lead=v.lead;else rec.raised_by=me;
-        create("esc",null,rec,(direct?"Escalated ":"Asked to escalate ")+escTitle(kind,ref,code)).then(()=>{if(!direct&&rec.brand)create("comments",null,{brand:rec.brand,text:`@${v.lead} please review an escalation request: ${rec.title}`,by:me||"",at:Date.now(),mentions:[v.lead]},"Escalation request");if(drawerCtx)openDrawer(drawerCtx.kind,drawerCtx.id,drawerCtx.extra,true)})})}
-  else if(act==="esc-raise"){const e=S.esc[a.dataset.id];if(!e)return;save("esc",a.dataset.id,{state:"Open",raised_by:me||"",raised_at:Date.now()},"Escalated "+e.title)}
-  else if(act==="esc-decline"){const id=a.dataset.id;const e=S.esc[id];if(!e)return;formBox("Decline: "+e.title,`<div class="f"><label for="n-why">Why (goes to ${esc(e.by||"the person")})</label><textarea id="n-why" name="why" required></textarea></div>`,"Decline",v=>{if(!v.why)return false;save("esc",id,{state:"Declined",decision:v.why,decided_by:me||"",decided_at:Date.now()},"Declined "+e.title);if(e.brand)create("comments",null,{brand:e.brand,text:`@${e.by} ${me||"Your lead"} did not escalate "${e.title}": ${v.why}`,by:me||"",at:Date.now(),mentions:[e.by]},"Escalation declined")})}
+    const nx=escNext(me);if(!nx){toast(me===escTop()?"You are the last step of the escalation chain.":"Ask an admin to set who you report to in Org structure. Escalations go to that person first.");return}
+    formBox("Escalate: "+escTitle(kind,ref,code),`<p class="escp">Goes to <b>${esc(escLbl(nx))}</b> first. ${nx==="LEAD"?"":"They can resolve it or pass it up. "}Path: ${esc(escPathTxt(me))}</p><div class="f"><label for="n-ask">What do you need?</label><textarea id="n-ask" name="ask" required placeholder="For example: approve extra budget, call the founder, agree a new date"></textarea></div>
+      ${ESC_PRI().length?`<div class="f"><label for="n-pri">Priority</label><select id="n-pri" name="priority" required>${opts(ESC_PRI(),"",true)}</select></div>`:""}<div class="f"><label for="n-due">Needed by</label><input id="n-due" name="due" type="date" required></div>`,"Send to "+escLbl(nx),
+      v=>{if(!v.ask){toast("Say what you need.");return false}if(ESC_PRI().length&&!v.priority){toast("Pick a priority.");return false}if(!v.due){toast("Say when it is needed by.");return false}
+        const now=Date.now();const rec={brand:escBrand(kind,ref),kind,ref,code,title:escTitle(kind,ref,code),ask:v.ask,priority:v.priority||"",due:v.due,by:me,at:now,state:nx==="LEAD"?"Open":"Proposed",lead:nx==="LEAD"?"":nx,trail:[{who:me,act:"Raised",at:now}]};if(nx==="LEAD"){rec.raised_by=me;rec.raised_at=now}
+        create("esc",null,rec,"Escalated "+escTitle(kind,ref,code)+" to "+escLbl(nx)).then(()=>{if(drawerCtx)openDrawer(drawerCtx.kind,drawerCtx.id,drawerCtx.extra,true)})})}
+  else if(act==="esc-up"){const id=a.dataset.id;const e=S.esc[id];if(!e)return;const nx=escNext(me);if(!nx){toast("There is no one above you to pass it to.");return}
+    formBox("Pass up to "+escLbl(nx)+": "+e.title,`<p class="escp">${esc(escTrail(e))} → <b>${esc(escLbl(nx))}</b></p><div class="f"><label for="n-why">Why you could not resolve it (optional)</label><textarea id="n-why" name="why"></textarea></div>`,"Pass up",
+      v=>{const patch=nx==="LEAD"?{state:"Open",lead:"",raised_by:me||"",raised_at:Date.now()}:{lead:nx};patch.trail=escStep(e,"Passed up",v.why);save("esc",id,patch,"Passed up "+e.title+" to "+escLbl(nx))})}
+  else if(act==="esc-top"){const id=a.dataset.id;const e=S.esc[id];const top=escTop();if(!e||!top)return;
+    formBox("Send to "+top+": "+e.title,`<p class="escp">${esc(escTrail(e))} → <b>${esc(top)}</b></p><div class="f"><label for="n-why">Why Leadership could not resolve it</label><textarea id="n-why" name="why" required></textarea></div>`,"Send to "+top,
+      v=>{if(!v.why){toast("Say why it needs "+top+".");return false}save("esc",id,{state:"Final",lead:top,trail:escStep(e,"Sent up",v.why)},"Sent "+e.title+" to "+top)})}
+  else if(act==="esc-resolve"){const id=a.dataset.id;const e=S.esc[id];if(!e)return;
+    formBox("Resolve: "+e.title,`<p class="muted" style="margin:0">${esc(e.ask)}</p><div class="f"><label for="n-why">How it was resolved (goes to ${esc(e.by||"the person")})</label><textarea id="n-why" name="why" required></textarea></div>`,"Resolve",
+      v=>{if(!v.why)return false;save("esc",id,{state:"Resolved",decision:v.why,decided_by:me||"",decided_at:Date.now(),trail:escStep(e,"Resolved",v.why)},"Resolved "+e.title);if(e.brand&&e.by){const c={brand:e.brand,text:`@${e.by} ${me||"Someone"} resolved "${e.title}": ${v.why}`,by:me||"",at:Date.now(),mentions:[e.by]};if(e.kind==="task")c.task=e.ref;create("comments",null,c,"Escalation resolved")}})}
+  else if(act==="esc-decline"){const id=a.dataset.id;const e=S.esc[id];if(!e)return;formBox("Send back: "+e.title,`<div class="f"><label for="n-why">Why, and what to try first (goes to ${esc(e.by||"the person")})</label><textarea id="n-why" name="why" required></textarea></div>`,"Send back",v=>{if(!v.why)return false;save("esc",id,{state:"Declined",decision:v.why,decided_by:me||"",decided_at:Date.now(),trail:escStep(e,"Sent back",v.why)},"Sent back "+e.title);if(e.brand)create("comments",null,{brand:e.brand,text:`@${e.by} ${me||"Your lead"} sent back "${e.title}": ${v.why}`,by:me||"",at:Date.now(),mentions:[e.by]},"Escalation declined")})}
   else if(act==="esc-decide"){const id=a.dataset.id,st=a.dataset.v;const e=S.esc[id];if(!e)return;if(!me){toast("Pick your name first (Which one is you?).");return}
     formBox((st==="Agreed"?"Agree: ":"Send back: ")+escTitle(e.kind,e.ref,e.code),`<p class="muted" style="margin:0">${esc(e.ask)}</p><div class="f"><label for="n-note">${st==="Agreed"?"Note (optional)":"Why, and what is needed instead"}</label><textarea id="n-note" name="note" ${st==="Agreed"?"":"required"}></textarea></div>`,st==="Agreed"?"Agree":"Send back",
       v=>{if(st!=="Agreed"&&!v.note){toast("Say why it is going back.");return false}decideEsc(id,st,v.note)})}
@@ -152,9 +159,11 @@ document.addEventListener("click",e=>{
     const others=orgPeople().map(x=>x.name).filter(x=>x!==n&&!isBelow(n,x,people()));
     formBox(p.full_name||p.name,`<div class="f"><label for="o-full_name">Full name</label><input id="o-full_name" name="full_name" value="${esc(p.full_name||"")}" ${dis}></div><div class="f"><label for="o-title">Title</label><input id="o-title" name="title" value="${esc(p.title||"")}" ${dis}></div>
       <div class="f"><label for="o-team">Team</label><select id="o-team" name="team" ${dis}>${opts(L("org_team"),p.team||"")}</select></div><div class="f"><label for="o-rep">Reports to</label><select id="o-rep" name="reports_to" ${dis}>${opts(others,p.reports_to||"")}</select></div>
-      <div class="f"><label for="o-location">Location</label><input id="o-location" name="location" value="${esc(p.location||"")}" ${dis}></div>${yn("leadership","Leadership page")}${yn("escalate","Can escalate")}${yn("log","Change log")}`,ed?"Save":"Close",
-      v=>{if(!ed)return;orgMove(n,{full_name:v.full_name,title:v.title,team:v.team,reports_to:v.reports_to,location:v.location,leadership:v.leadership==="Yes",escalate:v.escalate==="Yes",log:v.log==="Yes"},n+": details")})}
+      <div class="f"><label for="o-location">Location</label><input id="o-location" name="location" value="${esc(p.location||"")}" ${dis}></div>${yn("leadership","Leadership page")}${yn("log","Change log")}`,ed?"Save":"Close",
+      v=>{if(!ed)return;orgMove(n,{full_name:v.full_name,title:v.title,team:v.team,reports_to:v.reports_to,location:v.location,leadership:v.leadership==="Yes",log:v.log==="Yes"},n+": details")})}
   else if(act==="ai-apply"){if(accImport)applyAccessImport()}
+  else if(act==="tsh-dl"){tshDownload(a.dataset.v==="full")}
+  else if(act==="tsh-apply"){if(tshPlan)tshApply()}
   else if(act==="bell"){bellOpen=!bellOpen;a.setAttribute("aria-expanded",String(bellOpen));renderBell()}
   else if(act==="nt-f"){bellF=a.dataset.v;renderBell()}
   else if(act==="nt-read"){ntRead(a.dataset.id);renderBell();render()}
@@ -234,6 +243,8 @@ document.addEventListener("click",e=>{
   else if(act==="export-json")exportJson();
 });
 document.addEventListener("change",e=>{
+  if(e.target.id==="tsh-file"&&e.target.files&&e.target.files[0]){tshRead(e.target.files[0]);e.target.value="";return}
+  if(e.target.dataset&&e.target.dataset.act==="tsh-tick"&&tshPlan){tshPlan[e.target.dataset.k][+e.target.dataset.i].on=e.target.checked;showTsh();return}
   if(e.target.id==="ai-file"&&e.target.files&&e.target.files[0]){readAccessSheet(e.target.dataset.b,e.target.files[0]);e.target.value="";return}
   if(e.target.dataset&&e.target.dataset.act==="ai-tick"&&accImport){accImport.plan[+e.target.dataset.i].on=e.target.checked;showAccessImport();return}
   if(e.target.form&&e.target.form.id==="dform"&&e.target.name)drawerDirty[e.target.name]=e.target.value;

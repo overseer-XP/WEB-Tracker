@@ -19,5 +19,3 @@ async function exportXlsx(){
   const cols=[L("task_status"),L("priority"),L("stage"),activePeople()].concat(lk.slice(3).map(L));const n=Math.max(...cols.map(c=>c.length));const rows=[heads];for(let i=0;i<n;i++)rows.push(cols.map(c=>c[i]||""));add("Lists",rows);
   const out=X.write(wb,{bookType:"xlsx",type:"array"});
   await offer("VALFLO_"+isoToday()+".xlsx",new Blob([out]))}
-async function exportJson(){const dump={exported_at:new Date().toISOString()};for(const[k,c]of Object.entries(COLL))dump[c]=S[k];await offer("Valerie_COE_backup_"+isoToday()+".json",JSON.stringify(dump,null,1))}
-

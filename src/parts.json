@@ -42,6 +42,7 @@
  "js/37-blocker-modal.js",
  "js/38-events.js",
  "js/39-export.js",
- "js/40-boot.js",
+ "js/40-tasks-from-excel-download-the-team-s-tas.js",
+ "js/41-boot.js",
  "90-tail.html"
 ]
