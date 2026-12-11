@@ -1329,6 +1329,50 @@ main[data-page=sow] .sgn ol.sgl{max-height:none!important;overflow:visible!impor
 .sgmore{margin-top:8px;align-self:flex-start;background:transparent;border:1px solid var(--vb-line,var(--line2));border-radius:8px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;color:var(--bad);cursor:pointer}
 .sgmore:hover,.sgmore:focus-visible{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,transparent)}
 .nsnone{display:inline-block;font-size:13px;font-weight:600;color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,transparent);border-radius:6px;padding:2px 8px}
+
+/* ---- notifications bell ---- */
+.bellb{position:relative;width:38px;height:34px;min-height:34px!important;padding:0!important;border-radius:9px;border:1px solid var(--line2);background:var(--panel);display:inline-grid;place-items:center;color:var(--ink);cursor:pointer;flex:0 0 38px;margin-right:6px}@media (max-width:600px){header.topbar .search,.topbar div.search{flex:1 1 0!important;min-width:0!important}.bellb{width:34px;flex-basis:34px;margin-right:0}}
+.bellb svg{width:19px!important;height:19px!important;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bellb[aria-expanded=true]{border-color:var(--accent);color:var(--accent)}
+.bellcnt{position:absolute;top:-7px;right:-7px;background:var(--ember,#F07A28);color:#fff;border-radius:999px;font-size:10.5px;font-weight:700;padding:1px 6px;border:2px solid var(--bg);line-height:1.3}
+.bellp{position:fixed;width:440px;max-width:calc(100vw - 24px);max-height:min(640px,calc(100vh - 90px));overflow:auto;background:var(--panel);border:1px solid var(--line2);border-radius:14px;box-shadow:0 18px 48px -12px rgb(11 16 51/.35);z-index:300}
+.bellh{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line2);position:sticky;top:0;background:var(--panel);z-index:1}.bellh b{font-size:15px}.bellh .grow{flex:1}
+.bellf{display:flex;flex-wrap:wrap;gap:6px;padding:8px 14px;border-bottom:1px solid var(--line)}.bellf button{font:inherit;font-size:12px;border:1px solid var(--line2);background:transparent;border-radius:999px;padding:2px 9px;color:var(--muted);cursor:pointer}.bellf button.on{background:var(--soft);color:var(--accent);border-color:transparent;font-weight:600}
+.bi{display:grid;grid-template-columns:8px 30px minmax(0,1fr);gap:10px;padding:11px 14px;border-bottom:1px solid var(--line)}.bi:last-child{border-bottom:0}
+.bi .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);margin-top:11px}.bi.read{opacity:.62}.bi.read .dot{background:transparent}
+.bi .av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:12px;background:var(--soft);color:var(--accent)}
+.bi .t{font-size:13px;line-height:1.4}.bi .q{font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.4;overflow-wrap:anywhere}
+.bi .ft{display:flex;align-items:center;gap:12px;margin-top:6px;font-size:11.5px;color:var(--muted)}.bi .ft .grow{flex:1}
+.ntlk,.ntmr{font:inherit;font-size:12px;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}.ntlk{color:var(--accent);font-weight:600;text-decoration:none}.ntmr{color:var(--muted)}
+.npri{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border-radius:5px;padding:1px 6px;margin-right:6px;vertical-align:1px}.npri i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.npri.u{color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}.npri.h{color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent)}
+/* ---- SOW list: brand cell meta line ---- */
+.lmeta{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:12.5px}
+.lmeta .lpr{font-weight:700;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}.lmeta .lpr.p1{color:var(--bad)}.lmeta .lpr.p2{color:var(--warn)}
+.lmeta .lsep{color:var(--muted)}
+.lmeta select.ps{border:0!important;background-color:transparent!important;box-shadow:none!important;padding:0 16px 0 0!important;min-height:0!important;height:auto!important;font-size:12.5px!important;font-weight:600;color:var(--ink)!important;width:auto!important;max-width:170px;background-position:right 0 center!important}
+.lmeta select.ps:hover,.lmeta select.ps:focus-visible{color:var(--accent)!important}
+main[data-page=sow] table.sowl th,main[data-page=sow] table.sowl td{width:auto}
+main[data-page=sow] table.sowl th:nth-child(1){width:21%!important}main[data-page=sow] table.sowl th:nth-child(2){width:13%!important}main[data-page=sow] table.sowl th:nth-child(3){width:11%!important}main[data-page=sow] table.sowl th:nth-child(4){width:19%!important}main[data-page=sow] table.sowl th:nth-child(5){width:21%!important}main[data-page=sow] table.sowl th:nth-child(6){width:15%!important}main[data-page=sow] table.sowl th:nth-child(7){width:0!important}
+/* ---- meetings ---- */
+.mtl{display:flex;flex-direction:column;gap:8px;align-items:flex-start}.mtl.big{gap:10px;align-items:stretch}
+.mt1{display:grid;grid-template-columns:8px minmax(0,1fr);gap:8px;align-items:start;font-size:12.5px;line-height:1.35;width:100%}
+.mtl.big .mt1{border:1px solid var(--line2);border-radius:10px;padding:10px 12px;font-size:13px}
+.mt1 .sd{width:8px;height:8px;border-radius:50%;margin-top:5px}.sd.bk{background:var(--ok)}.sd.wt{background:var(--warn)}.sd.dn{background:var(--muted)}
+.mt1 b{font-weight:600}.mt1 small{display:block;color:var(--muted);font-size:11.5px}.mtn{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.45}
+.mtr{display:flex;align-items:center;gap:8px;margin-top:4px;flex-wrap:wrap}.mtr .grow{flex:1}
+.avs{display:inline-flex}.avs i{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:9px;font-weight:700;background:var(--panel2);color:var(--ink);border:1.5px solid var(--panel);margin-left:-4px}.avs i:first-child{margin-left:0}
+.mt1 .jn{font-size:11.5px;font-weight:700;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-radius:6px;padding:1px 7px;white-space:nowrap;text-decoration:none}
+.mt1 .oc{font:inherit;font-size:11.5px;font-weight:700;color:var(--ink);border:1px solid var(--line2);background:transparent;border-radius:6px;padding:1px 7px;white-space:nowrap;cursor:pointer}
+.mtadd{font:inherit;font-size:12px;color:var(--accent);font-weight:600;background:none;border:0;padding:0;cursor:pointer}
+.mtbox{width:min(620px,calc(100vw - 32px))}.mtg2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mtpp{display:flex;flex-wrap:wrap;gap:6px;max-height:150px;overflow:auto;border:1px solid var(--line2);border-radius:8px;padding:8px}
+.mtpc{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line2);border-radius:999px;padding:2px 10px 2px 6px;font-size:12.5px;cursor:pointer}.mtpc input{width:15px!important;height:15px!important;margin:0!important}
+.mtpc:has(input:checked){background:var(--soft);border-color:transparent;color:var(--accent);font-weight:600}
+.mobox{width:min(860px,calc(100vw - 32px));max-height:calc(100vh - 64px);overflow:auto}.mobox>*{flex-shrink:0}
+.mon{display:grid;grid-template-columns:minmax(0,1fr) 140px 140px 170px;gap:8px;margin-bottom:6px}
+.mobx{border:1px solid var(--line2);border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.5;margin:0}ul.mobx{padding-left:28px}
+@media (max-width:700px){.mon{grid-template-columns:1fr 1fr}.mtg2{grid-template-columns:1fr}}
 </style>
 
 <div class="app">
@@ -1348,8 +1392,8 @@ main[data-page=sow] .sgn ol.sgl{max-height:none!important;overflow:visible!impor
 (function(){
 "use strict";
 /* ---------- state ---------- */
-const COLL={esc:"escalations",camps:"campaigns",brands:"brands",tasks:"tasks",access:"access",sow:"sow",bps:"bps",steps:"steps",bsteps:"brand_steps",config:"config",comments:"comments",snaps:"snapshots"};
-const S={tarch:{},esc:{},camps:{},brands:{},tasks:{},access:{},sow:{},bps:{},steps:{},bsteps:{},config:{},comments:{},snaps:{},log:{}};
+const COLL={notifs:"notifications",esc:"escalations",camps:"campaigns",brands:"brands",tasks:"tasks",access:"access",sow:"sow",bps:"bps",steps:"steps",bsteps:"brand_steps",config:"config",comments:"comments",snaps:"snapshots"};
+const S={tarch:{},notifs:{},esc:{},camps:{},brands:{},tasks:{},access:{},sow:{},bps:{},steps:{},bsteps:{},config:{},comments:{},snaps:{},log:{}};
 const ready={};
 let db=null,U=null,uid=null,canEdit=false,canWrite=true,dl=null;
 let me="";               // the person shown (an admin may view as someone else)
@@ -1466,7 +1510,7 @@ async function save(c,id,patch,label){
   if(!db||!canWrite){toast("You can view this tracker but not change it.");return}
   const cur=S[c][id];if(c==="brands"&&patch.stage&&cur&&patch.stage!==cur.stage)patch=Object.assign({},patch,{stage_since:isoToday()});
   const old={};for(const k of Object.keys(patch))old[k]=cur?cur[k]:undefined;
-  S[c][id]=Object.assign({},cur||{},patch);render();
+  S[c][id]=Object.assign({},cur||{},patch);render();notifySave(c,id,cur,patch);
   const body=Object.assign({},patch,{updated_at:Date.now(),updated_by:uid||""});
   return chain(c+"/"+id,()=>(cur?db.doc(COLL[c]+"/"+id).update(body):db.doc(COLL[c]+"/"+id).set(Object.assign({},S[c][id],body))))
     .then(()=>{toast("Saved");addLog(c,id,patch,old,label)})
@@ -1477,7 +1521,7 @@ async function create(c,id,body,label){
   const ref=id?db.doc(COLL[c]+"/"+id):db.collection(COLL[c]).doc();
   const full=Object.assign({},body,{created_at:Date.now(),updated_at:Date.now(),updated_by:uid||""});
   S[c][ref.id]=full;render();
-  try{await ref.set(full);addLog(c,ref.id,{created:label||"new"},{}, label);toast("Added");return ref.id}
+  try{await ref.set(full);addLog(c,ref.id,{created:label||"new"},{}, label);notifyCreate(c,ref.id,full);toast("Added");return ref.id}
   catch(e){delete S[c][ref.id];render();if(!refused(e))toast(e&&e.code==="quota_exceeded"?"The tracker is full. Ask an admin to archive old rows.":"Not added. Try again.");return null}
 }
 async function remove(c,id,label){
@@ -1523,8 +1567,8 @@ const STAGE_ORDER=()=>{const st=L("stage");const out=s=>isOutStage(s)||s==="Inte
 function myItems(){return memo("mine:"+me,myItemsNow)}
 function myItemsNow(){
   if(!me)return[];const out=[];
-  for(const t of withId(S.tasks)){if(!t.title||t.status==="Complete")continue;const own=isPerson(t.owner,me),sup=(t.support||[]).some(x=>isPerson(x,me));if(!own&&!sup)continue;
-    const f=dueFlag(t.deadline,false);out.push({kind:"task",id:t._id,brand:t.brand,title:t.title,status:t.status,due:t.deadline,flag:f,blocked:t.status==="Blocked",blocker:t.blocker,priority:t.priority,role:own?"Owner":"Support",notes:t.notes})}
+  for(const t of withId(S.tasks)){if(!t.title||t.status==="Complete")continue;const own=isPerson(t.owner,me),sup=(t.support||[]).some(x=>isPerson(x,me));const rl=["lead","qa","approver"].find(k=>isPerson(t[k],me));if(!own&&!sup&&!rl)continue;
+    const f=dueFlag(t.deadline,false);out.push({kind:"task",id:t._id,brand:t.brand,title:t.title,status:t.status,due:t.deadline,flag:f,blocked:t.status==="Blocked",blocker:t.blocker,priority:t.priority,role:own?"Owner":sup?"Support":{lead:"Lead",qa:"QA",approver:"Approver"}[rl],notes:t.notes})}
   for(const a of withId(S.access)){const ns=a.next_step;if(!ns||!ns.text||!isPerson(ns.who,me)||!accOpen(a))continue;const f=dueFlag(ns.due,false);
     out.push({kind:"access",id:a._id,brand:a.brand,title:a.platform+": "+ns.text,status:a.status||"Needed",due:ns.due,flag:f,blocked:a.status==="Blocked",blocker:a.blocker?{text:a.blocker}:null,role:"Access next step"})}
   for(const[bid,d]of Object.entries(S.bsteps)){for(const[code,st]of Object.entries(d.s||{})){if(!isPerson(st.owner,me)||st.status==="Done"||st.status==="N/A")continue;const s=S.steps[code];if(!s)continue;
@@ -1580,8 +1624,8 @@ function renderTop(){
   document.querySelector(".app").classList.toggle("railoff",railOff);
   const cr=crumbsOf();const up=cr.length>1?cr[cr.length-2]:route.v==="brand"?{l:"Overview",href:"#overview"}:null;
   const tog=c=>`<button class="rtog ${c}" data-act="menu" aria-label="${railOff?"Show menu":"Hide menu"}" title="${railOff?"Show menu":"Hide menu"}"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="2.5"/><path d="M7.5 3.5v13"/></svg></button>`;
-  $("#topbar").innerHTML=`${tog("")}<nav class="crumb vcrumb" aria-label="You are here" title="${esc(cr.map(c=>c.l).join(" › "))}">${up?`<a class="vx" href="${up.href||"#"}" ${up.act||""} aria-label="Back to ${esc(up.l)}">×</a>`:""}${cr.map((c,i)=>i===cr.length-1?`<b>${esc(c.l)}</b>`:c.act?`<button class="linkb" ${c.act}>${esc(c.l)}</button>`:`<a href="${c.href}">${esc(c.l)}</a>`).join(`<span class="sep" aria-hidden="true">›</span>`)}</nav><div class="search"><label for="q" class="sr">Search brands, tasks, people and steps</label><input id="q" type="search" placeholder="Search brands, tasks, people" autocomplete="off" value="${esc(searchQ)}"><div id="sres" class="sres" hidden></div></div>
-   <button class="tclk" data-act="clock" aria-expanded="false" title="World clock"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 5.5V10l3 2"/></svg><span id="clkme">${esc(tzNow().tl+" "+tzNow().tz)}</span></button>
+  queueMicrotask(()=>{if(bellOpen)renderBell()});$("#topbar").innerHTML=`${tog("")}<nav class="crumb vcrumb" aria-label="You are here" title="${esc(cr.map(c=>c.l).join(" › "))}">${up?`<a class="vx" href="${up.href||"#"}" ${up.act||""} aria-label="Back to ${esc(up.l)}">×</a>`:""}${cr.map((c,i)=>i===cr.length-1?`<b>${esc(c.l)}</b>`:c.act?`<button class="linkb" ${c.act}>${esc(c.l)}</button>`:`<a href="${c.href}">${esc(c.l)}</a>`).join(`<span class="sep" aria-hidden="true">›</span>`)}</nav><div class="search"><label for="q" class="sr">Search brands, tasks, people and steps</label><input id="q" type="search" placeholder="Search brands, tasks, people" autocomplete="off" value="${esc(searchQ)}"><div id="sres" class="sres" hidden></div></div>
+   ${bellBtn()}<button class="tclk" data-act="clock" aria-expanded="false" title="World clock"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 5.5V10l3 2"/></svg><span id="clkme">${esc(tzNow().tl+" "+tzNow().tz)}</span></button>
    <button class="tmore" data-act="tmore" aria-expanded="false" aria-controls="tctl" aria-label="View settings: detail, your name, colours"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="10" r="1.8"/><circle cx="10" cy="10" r="1.8"/><circle cx="16" cy="10" r="1.8"/></svg></button>
    <div class="tctl" id="tctl">${["mine","sow"].includes(viewNow())?"":`<div class="seg" role="group" aria-label="Detail"><button data-act="simple" data-v="1" class="${simple?"on":""}" title="Fewer columns and fields">Simple</button><button data-act="simple" data-v="0" class="${simple?"":"on"}" title="Every column and field">Full</button></div>`}
    ${!selfMe&&ready.config?`<label class="who iamtop">Which one is you? <select data-act="iam"><option value="">Pick your name</option>${ppl.map(p=>`<option>${esc(p)}</option>`).join("")}</select></label>`:""}
@@ -2030,16 +2074,16 @@ function vSow(){
   if(sowView==="board")return h+sowBoard();
   const stg=window.__stg||"";const cnt=k=>rows.filter(r=>(r.s.stage||"Not Started")===k).length;
   h+=`<div class="stabs" role="tablist" aria-label="SOW stage">${findBox("sowl",rows.length)}<span class="stlab">SOW stage</span>${[["","All",rows.length]].concat(L("sow_stage").map(k=>[k,k,cnt(k)]).filter(x=>x[2])).map(([v,l,n])=>`<button class="${stg===v?"on":""}" data-act="stg" data-v="${esc(v)}">${esc(l)} <span>${n}</span></button>`).join("")}</div>`;
-  h+=`<div class="tw"><table class="sowl"><thead><tr>${sortTh("sowl","brand","Brand and founder")}${sortTh("sowl","pri","Priority","lpri")}${sortTh("sowl","stage","SOW stage")}${sortTh("sowl","sign","Sign dates").replace("<th ",`<th title="Red means the date has passed. Days late count from that date." `)}<th>Documents</th><th>Blocker</th><th>Next steps</th></tr></thead><tbody>`;
+  h+=`<div class="tw"><table class="sowl"><thead><tr>${sortTh("sowl","brand","Brand and founder")}${sortTh("sowl","sign","Sign dates").replace("<th ",`<th title="Red means the date has passed. Days late count from that date." `)}<th>Documents</th><th>Meetings</th><th>Next steps</th><th>Blocker</th></tr></thead><tbody>`;
   const tstep=(lab,d,done)=>{if(!d)return`<div class="tsl"><span class="tsd none"></span><span class="faint">${lab} not set</span></div>`;const n=dayDiff(d);const k=done?"done":n<0?"bad":n<=7?"warn":"ok";
     const g=done?(lab==="Sign"?"Signed":"Done"):n<0?`${-n} day${n===-1?"":"s"} late`:n===0?"today":`${n} day${n===1?"":"s"} left`;return`<div class="tsl"><span class="tsd ${k}"></span><span>${lab} ${esc(fmtD(d,true))}</span><small class="dc ${k}">${g}</small></div>`};
   const pgL=paged("sowl",tsortRows("sowl",(window.__stg||"")?rows.filter(r=>(r.s.stage||"Not Started")===window.__stg):rows,{brand:r=>r.b.name,pri:r=>Number(r.s.priority)||9,stage:r=>L("sow_stage").indexOf(r.s.stage||"Not Started"),sign:r=>r.s.target_sign||"9999"}));for(const{b,s}of pgL.rows){const fz=b.founder_zone||"";const fc=b.founder_country||"";
     const who=b.founder?`<div class="lfd"><span class="lfk">Founder</span>${esc(b.founder)}</div>${fc?`<div class="lfd"><span class="lfk">Country</span>${esc(fc)}</div>`:""}${fz?`<div class="lfd"><span class="lfk">Their time</span>${esc(clockTime(fz))} ${esc(tzAbbr(fz))}</div>`:""}${!fc&&!fz?`<div class="lfd"><button class="linkb" data-act="founder-geo" data-id="${esc(b.id)}">+ Country and time zone</button></div>`:""}`:`<div class="lfd faint">No founder set</div>`;
     const signed=s.stage==="Signed";
-    h+=`<tr><td class="lbc" data-act="open" data-kind="sow" data-id="${esc(b.id)}" tabindex="0" role="button" aria-label="Edit ${esc(b.name)} SOW details" title="Click to edit ${esc(b.name)}"><span class="bname">${esc(b.name)}</span>${onHold(b)?` <span class="tag">On hold</span>`:""}<span class="lfe" aria-hidden="true">✎ Edit</span>${who}</td><td class="lpri">${s.priority?`<span class="prib p${esc(String(s.priority))}">P${esc(String(s.priority))}</span>`:`<span class="faint">–</span>`}</td><td>${statusSel("sow",b.id,s.stage||"Not Started",L("sow_stage"),canWrite)}</td>
+    h+=`<tr><td class="lbc" data-act="open" data-kind="sow" data-id="${esc(b.id)}" tabindex="0" role="button" aria-label="Edit ${esc(b.name)} SOW details" title="Click to edit ${esc(b.name)}"><span class="bname">${esc(b.name)}</span>${onHold(b)?` <span class="tag">On hold</span>`:""}<span class="lfe" aria-hidden="true">✎ Edit</span>${who}<div class="lmeta">${s.priority?`<span class="lpr p${esc(String(s.priority))}" title="Priority">P${esc(String(s.priority))}</span><span class="lsep" aria-hidden="true">·</span>`:""}${statusSel("sow",b.id,s.stage||"Not Started",L("sow_stage"),canWrite)}</div></td>
      <td class="ldt">${tstep("Draft",s.draft_due,signed)}<div class="tsbar"></div>${tstep("Sign",s.target_sign,signed)}</td>
-     <td class="ldocs">${sowDocChips(b.id,true)}</td><td class="muted lblk">${s.blocker?`<div class="nsc"><span class="clamp3 xp" tabindex="0" role="button" aria-expanded="false" data-act="xp" data-xk="blk:${esc(b.id)}">${nsFmt(s.blocker,true)}</span></div>`:'<span class="faint">None</span>'}</td><td class="lns">${nsCell(b.id)}</td></tr>`}
-  if(!pgL.rows.length)h+=`<tr><td colspan="7"><div class="empty">${tq.sowl?`No brand matches "${esc(tq.sowl)}". Clear the find box to see every brand.`:"No brands in this SOW stage."}</div></td></tr>`;
+     <td class="ldocs">${sowDocChips(b.id,true)}</td><td class="lmt">${meetCell(b.id)}</td><td class="lns">${nsCell(b.id)}</td><td class="muted lblk">${s.blocker?`<div class="nsc"><span class="clamp3 xp" tabindex="0" role="button" aria-expanded="false" data-act="xp" data-xk="blk:${esc(b.id)}">${nsFmt(s.blocker,true)}</span></div>`:'<span class="faint">None</span>'}</td></tr>`}
+  if(!pgL.rows.length)h+=`<tr><td colspan="6"><div class="empty">${tq.sowl?`No brand matches "${esc(tq.sowl)}". Clear the find box to see every brand.`:"No brands in this SOW stage."}</div></td></tr>`;
   return h+`</tbody></table></div>`+pgL.html}
 function accStrip(){const all=withId(S.access).filter(a=>a.status!=="Not Needed"&&S.brands[a.brand]&&!holdOf(a.brand));const g=all.filter(accGranted).length;const op=all.filter(accOpen);
   const byP={};for(const a of op)byP[a.platform]=(byP[a.platform]||0)+1;const top=Object.entries(byP).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([l,n])=>({l:l.replace(/ (Ads Manager|Seller Central|Business Manager)$/,""),t:l,n}));
@@ -2188,6 +2232,107 @@ function renderSearch(){const box=$("#sres");if(!box)return;const rs=searchResul
   box.innerHTML=rs.length?rs.map((r,i)=>`<button class="sr-row" data-act="search-go" data-i="${i}"><span class="sr-type">${esc(r.type)}</span><span class="sr-l">${esc(r.label)}</span><span class="faint sr-s">${esc(r.sub||"")}</span></button>`).join(""):`<div class="sr-none">Nothing matches "${esc(searchQ)}".</div>`}
 
 /* ---------- comments and activity per brand ---------- */
+/* ---------- notifications: tagged, assigned, invited; the sender can mark a priority ---------- */
+let bellOpen=false,bellF="all",nextPrio="";
+const NPRI=()=>L("notif_priority");
+const priCls=v=>{const i=NPRI().indexOf(v);return i===0?"u":i===1?"h":""};
+const priMark=v=>v&&priCls(v)?`<span class="npri ${priCls(v)}"><i></i>${esc(v)}</span>`:"";
+const myNotifs=()=>me?withId(S.notifs).filter(n=>isPerson(n.to,me)).sort((a,b)=>(b.at||0)-(a.at||0)):[];
+function notify(to,n){if(!db||!canWrite)return;const pr=n.priority!=null?n.priority:nextPrio;
+  const who=[...new Set((to||[]).filter(Boolean))].filter(x=>!isPerson(x,me)&&people().some(q=>q.name===x&&q.active!==false));
+  for(const x of who){const ref=db.collection(COLL.notifs).doc();const d=Object.assign({to:x,from:me||"",at:Date.now(),read:false},n,{priority:pr||""});S.notifs[ref.id]=d;ref.set(d).catch(()=>{delete S.notifs[ref.id]})}}
+const ROLE_F=[["owner","owner"],["lead","Lead"],["qa","QA"],["approver","Approver"]];
+function roleNotes(t,prev){const out=[];for(const[k,l]of ROLE_F){if(t[k]&&(!prev||t[k]!==prev[k]))out.push([t[k],k==="owner"?"assigned you a task":`made you ${l} on a card`])}
+  for(const x of t.support||[])if(!prev||!(prev.support||[]).includes(x))out.push([x,"added you to a card"]);return out}
+function notifyCreate(c,id,b){try{
+  if(c==="comments"&&(b.mentions||[]).length)notify(b.mentions,{kind:b.task?"card":b.step?"step":b.access?"access":"comment",what:b.task?"mentioned you on a card":b.step?"asked you about a step":"mentioned you",brand:b.brand||"",task:b.task||"",step:b.step||"",access:b.access||"",title:b.task&&S.tasks[b.task]?S.tasks[b.task].title:b.step&&S.steps[b.step]?S.steps[b.step].name:"",text:String(b.text||"").slice(0,280)});
+  if(c==="tasks")for(const[x,what]of roleNotes(b,null))notify([x],{kind:"assign",what,brand:b.brand||"",task:id,title:b.title||"",text:b.deadline?"Due "+fmtD(b.deadline,true):""})}catch(e){}}
+function notifySave(c,id,cur,patch){try{if(!cur)return;
+  if(c==="tasks"){const nx=Object.assign({},cur,patch);if(["owner","lead","qa","approver","support"].some(k=>k in patch))for(const[x,what]of roleNotes(nx,cur))notify([x],{kind:"assign",what,brand:nx.brand||"",task:id,title:nx.title||"",text:nx.deadline?"Due "+fmtD(nx.deadline,true):""});
+    if("notes"in patch){const o=mentionsIn(cur.notes||"");const m=mentionsIn(patch.notes||"").filter(x=>!o.includes(x));if(m.length)notify(m,{kind:"card",what:"mentioned you on a card",brand:nx.brand||"",task:id,title:nx.title||"",text:String(patch.notes).slice(0,280)})}}
+  if(c==="sow"){if(patch.ns_log){const k=e=>(e.t||"")+"|"+(e.at||e.when||"");const had=new Set((cur.ns_log||[]).map(k));for(const e of patch.ns_log.filter(e=>!had.has(k(e)))){const m=mentionsIn(e.t||"");if(m.length)notify(m,{kind:"nextstep",what:"mentioned you in a SOW next step",brand:id,title:"",text:String(e.t).slice(0,280)})}}
+    if("blocker"in patch){const o=mentionsIn(cur.blocker||"");const m=mentionsIn(patch.blocker||"").filter(x=>!o.includes(x));if(m.length)notify(m,{kind:"blocker",what:"mentioned you in a SOW blocker",brand:id,text:String(patch.blocker).slice(0,280)})}
+    if(patch.meetings){const ob={};for(const m of cur.meetings||[])ob[m.id]=m;
+      for(const m of patch.meetings){const o=ob[m.id];const base={kind:"meeting",brand:id,meeting:m.id,title:m.title||"",text:m.note||"",when:m.when||"",tz:m.tz||"",link:m.link||"",priority:m.priority||""};
+        if(!o){notify(m.people,Object.assign({what:"tagged you in a meeting"},base));continue}
+        const added=(m.people||[]).filter(x=>!(o.people||[]).includes(x));if(added.length)notify(added,Object.assign({what:"tagged you in a meeting"},base));
+        const kept=(m.people||[]).filter(x=>(o.people||[]).includes(x));
+        if(m.when&&m.link&&!(o.when&&o.link))notify(kept,Object.assign({what:"booked a meeting you are in"},base));
+        else if(m.outcome&&!o.outcome)notify(m.people,Object.assign({what:"added the outcome of a meeting you were in"},base,{text:(m.outcome.summary||"").slice(0,280)}))}}}}catch(e){}}
+function bellBtn(){if(!me)return"";const n=myNotifs().filter(x=>!x.read).length;
+  return`<button class="bellb" data-act="bell" aria-expanded="${bellOpen}" aria-label="Notifications${n?", "+n+" unread":""}" title="Notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>${n?`<span class="bellcnt">${n>99?"99+":n}</span>`:""}</button>`}
+const meetWhen=(w,tz)=>{if(!w)return"";const d=w.slice(0,10),h=+w.slice(11,13),mi=w.slice(14,16);return`${fmtD(d,true)}${w.length>10?`, ${h%12||12}:${mi}${h<12?"am":"pm"}`:""}${tz?" "+tz:""}`};
+function renderBell(){let el=$("#bellp");if(!bellOpen||!me){if(el)el.remove();return}
+  const all=myNotifs();const un=all.filter(n=>!n.read);const F={all:["All",all],unread:["Unread",un],urgent:[NPRI()[0]||"Urgent",all.filter(n=>n.priority&&priCls(n.priority)==="u")],meeting:["Meetings",all.filter(n=>n.kind==="meeting")],mention:["Mentions",all.filter(n=>!["assign","meeting"].includes(n.kind))],assign:["Assigned",all.filter(n=>n.kind==="assign")]};
+  const xs=(F[bellF]||F.all)[1].slice(0,40);
+  const html=`<div class="bellh"><b>Notifications</b><span class="grow"></span>${un.length?`<button class="linkb" data-act="nt-all">Mark all read</button>`:""}</div>
+   <div class="bellf">${Object.entries(F).filter(([k,[,a]])=>k==="all"||a.length).map(([k,[l,a]])=>`<button class="${bellF===k?"on":""}" data-act="nt-f" data-v="${k}">${esc(l)}${k!=="all"?" "+a.length:""}</button>`).join("")}</div>
+   ${xs.map(n=>`<div class="bi ${n.read?"read":""}"><span class="dot"></span><span class="av">${esc(ini(n.from||"?"))}</span><div><div class="t">${priMark(n.priority)}<b>${esc(n.from||"Someone")}</b> ${esc(n.what||"tagged you")}${n.brand&&S.brands[n.brand]?` · <b>${esc(bname(n.brand))}</b>`:""}</div>${n.title||n.text?`<div class="q">${n.title?esc(n.title)+(n.text?": ":""):""}${n.text?linkMentions(n.text):""}</div>`:""}
+     <div class="ft">${n.when?esc(meetWhen(n.when,n.tz))+" · ":""}${esc(agoText(n.at))}<span class="grow"></span>${n.link?`<a class="ntlk" href="${esc(n.link)}" target="_blank" rel="noopener">Join meeting</a>`:""}<button class="ntlk" data-act="nt-open" data-id="${esc(n._id)}">Open</button>${n.read?"":`<button class="ntmr" data-act="nt-read" data-id="${esc(n._id)}">Mark read</button>`}</div></div></div>`).join("")||`<p class="faint" style="padding:16px">Nothing here yet. When someone tags you, assigns you a card or adds you to a meeting, it shows here.</p>`}`;
+  if(!el){el=document.createElement("div");el.id="bellp";el.className="bellp";el.setAttribute("role","dialog");el.setAttribute("aria-label","Notifications");document.body.appendChild(el)}
+  el.innerHTML=html;const b=$(".bellb");if(b){const r=b.getBoundingClientRect();el.style.left=Math.max(12,Math.min(innerWidth-el.offsetWidth-12,r.right-el.offsetWidth))+"px";el.style.top=(r.bottom+8)+"px"}}
+function ntRead(id){const n=S.notifs[id];if(!n||n.read)return;n.read=true;if(db)db.doc(COLL.notifs+"/"+id).update({read:true}).catch(()=>{})}
+function ntOpen(id){const n=S.notifs[id];if(!n)return;ntRead(id);bellOpen=false;renderBell();render();
+  if(n.task&&S.tasks[n.task])openDrawer("task",n.task);else if(n.step&&n.brand)openDrawer("step",n.brand,n.step);else if(n.access&&S.access[n.access])openDrawer("access",n.access);else if(n.brand&&["meeting","nextstep","blocker"].includes(n.kind))openDrawer("sow",n.brand);else if(n.brand)go("brand-"+n.brand)}
+/* ---------- SOW meetings: booked with the founder, the people needed, the Teams link, then the outcome ---------- */
+const meetsOf=bid=>((S.sow[bid]||{}).meetings||[]);
+const meetState=m=>m.outcome||m.done?"dn":m.when&&m.link?"bk":"wt";
+const avs=ps=>`<span class="avs">${(ps||[]).slice(0,5).map(x=>`<i title="${esc(x)}">${esc(ini(x))}</i>`).join("")}${(ps||[]).length>5?`<i>+${ps.length-5}</i>`:""}</span>`;
+function meetRow(bid,m,full){const st=meetState(m);const nn=m.outcome?(m.outcome.next||[]).length:0;
+  return`<div class="mt1"><span class="sd ${st}" title="${esc(m.status||"")}"></span><div><b>${esc(m.title||"Meeting")}</b><small>${esc(m.status||"")}${m.when?" · "+esc(meetWhen(m.when,m.tz)):""}</small>${full&&m.note?`<div class="mtn">${linkMentions(m.note)}</div>`:""}
+   <div class="mtr">${avs(m.people)}${m.link&&st!=="dn"?`<a class="jn" href="${esc(m.link)}" target="_blank" rel="noopener">Join</a>`:""}${m.outcome?`<button class="oc" data-act="mt-out" data-id="${esc(bid)}" data-m="${esc(m.id)}">Outcome${nn?` · ${nn} next step${nn===1?"":"s"}`:""}</button>`:""}
+   ${full&&canWrite?`<span class="grow"></span><button class="linkb" data-act="mt-edit" data-id="${esc(bid)}" data-m="${esc(m.id)}">Edit</button>${m.outcome?"":`<button class="linkb" data-act="mt-done" data-id="${esc(bid)}" data-m="${esc(m.id)}">Done · add outcome</button>`}<button class="linkb nsrm" data-act="mt-del" data-id="${esc(bid)}" data-m="${esc(m.id)}">Remove</button>`:""}</div></div></div>`}
+function meetCell(bid){const ms=meetsOf(bid);const open=ms.filter(m=>!m.outcome&&!m.done),dn=ms.filter(m=>m.outcome||m.done).slice(-1);
+  return`<div class="mtl">${open.concat(dn).map(m=>meetRow(bid,m,false)).join("")||`<span class="faint" style="font-size:12.5px">None</span>`}${canWrite&&S.sow[bid]?`<button class="mtadd" data-act="mt-edit" data-id="${esc(bid)}">+ Add meeting</button>`:""}</div>`}
+function meetBlock(bid){const ms=meetsOf(bid);return`<div class="mtl big">${ms.map(m=>meetRow(bid,m,true)).join("")||`<span class="faint">No meetings yet.</span>`}${canWrite?`<button class="mtadd" type="button" data-act="mt-edit" data-id="${esc(bid)}">+ Add meeting</button>`:""}</div>`}
+function meetSave(bid,list,label){const after=()=>{if(drawerCtx&&drawerCtx.kind==="sow"&&drawerCtx.id===bid)openDrawer("sow",bid,null,true)};return Promise.resolve(save("sow",bid,{meetings:list},label+" · "+bname(bid))).then(after)}
+function meetEdit(bid,mid){if(!me){toast("Pick your name at the top first.");return}const cur=meetsOf(bid).find(m=>m.id===mid)||{people:[]};const ST=L("meeting_status");
+  const m=$("#modal");m.innerHTML=`<form class="box mtbox" id="mtform"><h3>${mid?"Edit meeting":"Add meeting"} · ${esc(bname(bid))}</h3>
+   <div class="f"><label for="mt-title">Meeting</label><input id="mt-title" name="title" required value="${esc(cur.title||"")}" placeholder="For example: Workshop 1 (Commercial)"></div>
+   <div class="mtg2"><div class="f"><label for="mt-status">Status</label>${ST.length?`<select id="mt-status" name="status">${opts(ST,cur.status||ST[0],false)}</select>`:`<input id="mt-status" name="status" value="${esc(cur.status||"")}">`}</div>
+   <div class="f"><label for="mt-when">When (${esc(tzNow().tz)})</label><input id="mt-when" name="when" type="datetime-local" value="${esc(cur.when||"")}"></div></div>
+   <div class="f"><label for="mt-link">Meeting link</label><input id="mt-link" name="link" type="url" value="${esc(cur.link||"")}" placeholder="Paste the Teams link"></div>
+   <div class="f"><label>People needed</label><div class="mtpp">${activePeople().filter(x=>people().some(q=>q.name===x&&(q.kind||"team")==="team")).map(x=>`<label class="mtpc"><input type="checkbox" name="pp" value="${esc(x)}" ${(cur.people||[]).includes(x)?"checked":""}>${esc(x)}</label>`).join("")}</div><small class="hint">Everyone ticked gets a notification, and another when the meeting is booked.</small></div>
+   ${NPRI().length?`<div class="f"><label for="mt-pri">Priority of the notification</label><select id="mt-pri" name="priority"><option value="">Normal</option>${opts(NPRI(),cur.priority||"",false)}</select></div>`:""}
+   <div class="f"><label for="mt-note">Note</label><textarea id="mt-note" name="note" placeholder="For example: booked by founder, awaiting GF V2 slides. @tag anyone who needs to know">${esc(cur.note||"")}</textarea></div>
+   <div class="row"><button class="btn pri" type="submit">${mid?"Save meeting":"Add meeting"}</button><button class="btn" type="button" data-act="mclose">Cancel</button></div></form>`;m.hidden=false;$("#mt-title").focus();
+  $("#mtform").onsubmit=e=>{e.preventDefault();const f=e.target;const v=k=>(f.elements[k]&&f.elements[k].value||"").trim();if(!v("title")){toast("Name the meeting.");return}
+    const lk=v("link");if(lk&&!/^https?:\/\//i.test(lk)){toast("The meeting link must start with https://");return}
+    const ppl=[...f.querySelectorAll("input[name=pp]:checked")].map(x=>x.value).concat(mentionsIn(v("note"))).filter((x,i,a)=>a.indexOf(x)===i);
+    const rec=Object.assign({},cur,{id:cur.id||("m"+Date.now().toString(36)),title:v("title"),status:v("status"),when:v("when"),tz:v("when")?tzNow().tz:(cur.tz||""),link:lk,people:ppl,note:v("note"),priority:v("priority")});
+    if(!cur.id){rec.by=me;rec.at=Date.now()}else rec.edited={by:me,at:Date.now()};
+    const list=meetsOf(bid).filter(x=>x.id!==rec.id).concat([rec]).sort((a,b)=>String(a.at||"").localeCompare(String(b.at||"")));
+    m.hidden=true;meetSave(bid,cur.id?meetsOf(bid).map(x=>x.id===rec.id?rec:x):list,(cur.id?"Meeting changed: ":"Meeting added: ")+rec.title)}}
+const MO_TO=[["next","SOW next step"],["task","Task on the brand board"],["meeting","New meeting"],["","Just record it"]];
+function moRow(x){x=x||{};return`<div class="mon"><input name="mo_t" value="${esc(x.text||"")}" placeholder="What needs to happen" aria-label="Next step"><select name="mo_w" aria-label="Owner"><option value="">Owner</option>${opts(activePeople(),x.who||"",false)}</select><input name="mo_d" type="date" value="${esc(x.due||"")}" aria-label="Due"><select name="mo_to" aria-label="Add as">${MO_TO.map(([v,l])=>`<option value="${v}" ${(x.to??"next")===v?"selected":""}>${esc(l)}</option>`).join("")}</select></div>`}
+function meetOutcome(bid,mid){const mt=meetsOf(bid).find(m=>m.id===mid);if(!mt)return;if(!me){toast("Pick your name at the top first.");return}const o=mt.outcome||{};
+  const m=$("#modal");m.innerHTML=`<form class="box wide mobox" id="moform"><h3>Meeting outcome · ${esc(mt.title||"")}</h3><p class="muted" style="margin:0">${esc(bname(bid))}${mt.when?" · "+esc(meetWhen(mt.when,mt.tz)):""}${(mt.people||[]).length?" · "+esc(mt.people.join(", ")):""}</p>
+   <div class="f"><label for="mo-sum">Summary</label><textarea id="mo-sum" name="summary" placeholder="What was agreed, in a few lines">${esc(o.summary||"")}</textarea></div>
+   <div class="f"><label for="mo-dec">Decisions</label><textarea id="mo-dec" name="decisions" placeholder="One decision per line">${esc((o.decisions||[]).join("\n"))}</textarea></div>
+   <div class="f"><label>Next steps</label><div id="mo-rows">${(o.next||[]).concat(o.next&&o.next.length?[]:[{},{},{}]).map(moRow).join("")}</div><button class="linkb" type="button" data-act="mo-row">+ Add a next step</button><small class="hint">Each SOW next step or task notifies its owner. Steps already saved are not added again.</small></div>
+   <div class="f"><label for="mo-chg">Changes to the SOW or GF</label><textarea id="mo-chg" name="changes">${esc(o.changes||"")}</textarea></div>
+   <div class="f"><label for="mo-link">Notes or recording link</label><input id="mo-link" name="olink" type="url" value="${esc(o.link||"")}" placeholder="https://..."></div>
+   <div class="row"><button class="btn pri" type="submit">Save outcome</button><button class="btn" type="button" data-act="mclose">Cancel</button></div></form>`;m.hidden=false;$("#mo-sum").focus();
+  $("#moform").onsubmit=async e=>{e.preventDefault();const f=e.target;const v=k=>(f.elements[k]&&f.elements[k].value||"").trim();const lk=v("olink");if(lk&&!/^https?:\/\//i.test(lk)){toast("The link must start with https://");return}
+    const rows=[...f.querySelectorAll(".mon")].map(r=>({text:r.querySelector("[name=mo_t]").value.trim(),who:r.querySelector("[name=mo_w]").value,due:r.querySelector("[name=mo_d]").value,to:r.querySelector("[name=mo_to]").value})).filter(x=>x.text);
+    const prev=new Set((o.next||[]).map(x=>x.text+"|"+x.who));const fresh=rows.filter(x=>!prev.has(x.text+"|"+x.who));
+    const doneSt=L("meeting_status").find(x=>/done|held|complete/i.test(x));
+    const out={summary:v("summary"),decisions:v("decisions").split(/\n+/).map(s=>s.trim()).filter(Boolean),next:rows,changes:v("changes"),link:lk,by:me,at:Date.now()};
+    const list=meetsOf(bid).map(x=>x.id===mid?Object.assign({},x,{outcome:out,done:true},doneSt?{status:doneSt}:{}):x);
+    const nsRows=fresh.filter(x=>x.to==="next");const newMeets=fresh.filter(x=>x.to==="meeting").map((x,i)=>({id:"m"+(Date.now()+i+1).toString(36),title:x.text,status:L("meeting_status")[0]||"",when:"",tz:"",link:"",people:x.who?[x.who]:[],note:"From the outcome of "+(mt.title||"a meeting"),priority:"",by:me,at:Date.now()}));
+    const patch={meetings:list.concat(newMeets)};
+    if(nsRows.length){const txt=`Outcome: ${mt.title||"meeting"}\n`+nsRows.map(x=>`- ${x.text}${x.who?" (@"+x.who+(x.due?", due "+fmtD(x.due,true):"")+")":x.due?" (due "+fmtD(x.due,true)+")":""}`).join("\n");patch.ns_log=nsLog(S.sow[bid]||{}).filter(q=>!q.legacy||!((S.sow[bid]||{}).ns_log||[]).length).concat([nsEntry(txt)]);patch.next_step=txt}
+    m.hidden=true;await save("sow",bid,patch,"Meeting outcome: "+(mt.title||"")+" · "+bname(bid));
+    for(const x of fresh.filter(x=>x.to==="task"))await create("tasks",null,{brand:bid,title:x.text,owner:x.who||"",support:[],status:L("task_status")[0]||"",priority:"",start:isoToday(),deadline:x.due||"",notes:"From the outcome of "+(mt.title||"a meeting"),brief_link:"",creative_link:"",source:"Meeting outcome"},x.text);
+    if(drawerCtx&&drawerCtx.kind==="sow"&&drawerCtx.id===bid)openDrawer("sow",bid,null,true);toast("Outcome saved")}}
+function meetView(bid,mid){const mt=meetsOf(bid).find(m=>m.id===mid);if(!mt||!mt.outcome)return;const o=mt.outcome;const lab=Object.fromEntries(MO_TO);
+  const m=$("#modal");m.innerHTML=`<div class="box wide mobox"><h3>Meeting outcome · ${esc(mt.title||"")}</h3><p class="muted" style="margin:0">${esc(bname(bid))}${mt.when?" · "+esc(meetWhen(mt.when,mt.tz)):""} · notes by ${esc(o.by||"")}, ${esc(agoText(o.at))}</p>
+   ${o.summary?`<h4 class="dh">Summary</h4><div class="mobx">${nsFmt(o.summary,false)}</div>`:""}
+   ${(o.decisions||[]).length?`<h4 class="dh">Decisions</h4><ul class="mobx">${o.decisions.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+   ${(o.next||[]).length?`<h4 class="dh">Next steps</h4><div class="tw"><table><thead><tr><th>Next step</th><th>Owner</th><th>Due</th><th>Added as</th></tr></thead><tbody>${o.next.map(x=>`<tr><td>${esc(x.text)}</td><td>${esc(x.who||"–")}</td><td>${x.due?esc(fmtD(x.due,true)):"–"}</td><td class="faint">${esc(lab[x.to]||"")}</td></tr>`).join("")}</tbody></table></div>`:""}
+   ${o.changes?`<h4 class="dh">Changes to the SOW or GF</h4><div class="mobx">${nsFmt(o.changes,false)}</div>`:""}
+   ${o.link?`<h4 class="dh">Notes or recording</h4><a href="${esc(o.link)}" target="_blank" rel="noopener">${esc(o.link)}</a>`:""}
+   <div class="row" style="margin-top:16px">${canWrite?`<button class="btn" data-act="mt-done" data-id="${esc(bid)}" data-m="${esc(mid)}">Edit outcome</button>`:""}<button class="btn" data-act="mclose">Close</button></div></div>`;m.hidden=false}
 function mentionsIn(text){const ps=activePeople().slice().sort((a,b)=>b.length-a.length);const out=[];const low=(text||"").toLowerCase();
   for(const p of ps)if(low.includes("@"+p.toLowerCase())&&!out.includes(p))out.push(p);return out}
 function linkMentions(text){let h=esc(text);for(const p of activePeople().slice().sort((a,b)=>b.length-a.length)){const re=new RegExp("@"+p.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi");h=h.replace(re,m=>`<b class="mention">${m}</b>`)}return h}
@@ -3070,6 +3215,7 @@ function openDrawer(kind,id,extra,refresh){
      <h4 class="dh">Dates</h4><div class="sg3">${field("Target sign",inp("target_sign",s.target_sign,"date"))+field("Draft due",inp("draft_due",s.draft_due,"date"))+field("Start date",inp("start_date",s.start_date,"date"))}</div>
      <h4 class="dh">Team</h4><div class="sg3">${field("Batch",inp("batch",s.batch))}<div class="sgspan2">${field("Support team",inp("support",(s.support||[]).join(", ")),1,"Names separated by commas")}</div></div>
      <h4 class="dh">Growth forecast</h4><div class="sg3">${field("GF status",inp("gf_status",s.gf_status),0,"V1 completed, WIP, Pending")+field("GF updated",`<select name="gf_updated" id="d-gf_updated">${opts(["No","Yes"],s.gf_updated?"Yes":"No",false)}</select>`)}</div>
+     <h4 class="dh">Meetings</h4>${meetBlock(id)}
      <h4 class="dh">Blocker</h4>${field("Blocker or dependency",area("blocker",s.blocker),1)}`;
     const right=`<h4 class="dh">Documents</h4><div class="sg2">${SOW_DOCS().map((k,i)=>field(k,`<input name="doc_${i}" id="d-doc_${i}" type="url" value="${esc(sowDocs(id)[k]||"")}" placeholder="https://...">`)).join("")}</div>
      ${field("Other documents",area("docs_extra",(s.docs_extra||[]).map(x=>x.label+" | "+x.url).join("\n")),1,"One per line: name | link. Links only.")}
@@ -3185,6 +3331,7 @@ function formBox(title,fields,label,fn){const m=$("#modal");m.innerHTML=`<form c
 
 /* ---------- events ---------- */
 document.addEventListener("click",e=>{
+  if(bellOpen&&!e.target.closest("#bellp")&&!e.target.closest(".bellb")){bellOpen=false;renderBell();const bb=$(".bellb");if(bb)bb.setAttribute("aria-expanded","false")}
   if(pop&&!e.target.closest("#pop")&&!e.target.closest("[data-act=bpdot]"))closePop();
   const a=e.target.closest("[data-act]");if(!a)return;const act=a.dataset.act;
   if(a.tagName==="SELECT"||a.tagName==="INPUT")return;
@@ -3339,6 +3486,16 @@ document.addEventListener("click",e=>{
       <div class="f"><label for="o-location">Location</label><input id="o-location" name="location" value="${esc(p.location||"")}" ${dis}></div>${yn("leadership","Leadership page")}${yn("escalate","Can escalate")}${yn("log","Change log")}`,ed?"Save":"Close",
       v=>{if(!ed)return;orgMove(n,{full_name:v.full_name,title:v.title,team:v.team,reports_to:v.reports_to,location:v.location,leadership:v.leadership==="Yes",escalate:v.escalate==="Yes",log:v.log==="Yes"},n+": details")})}
   else if(act==="ai-apply"){if(accImport)applyAccessImport()}
+  else if(act==="bell"){bellOpen=!bellOpen;a.setAttribute("aria-expanded",String(bellOpen));renderBell()}
+  else if(act==="nt-f"){bellF=a.dataset.v;renderBell()}
+  else if(act==="nt-read"){ntRead(a.dataset.id);renderBell();render()}
+  else if(act==="nt-all"){for(const n of myNotifs())if(!n.read)ntRead(n._id);renderBell();render()}
+  else if(act==="nt-open"){ntOpen(a.dataset.id)}
+  else if(act==="mt-edit"){meetEdit(a.dataset.id,a.dataset.m||"")}
+  else if(act==="mt-done"){meetOutcome(a.dataset.id,a.dataset.m)}
+  else if(act==="mt-out"){meetView(a.dataset.id,a.dataset.m)}
+  else if(act==="mt-del"){const bid=a.dataset.id,mid=a.dataset.m;const mt=meetsOf(bid).find(x=>x.id===mid);if(!mt)return;confirmBox(`Remove the meeting "${mt.title}"? The change log keeps a record.`,"Remove",()=>meetSave(bid,meetsOf(bid).filter(x=>x.id!==mid),"Meeting removed: "+mt.title))}
+  else if(act==="mo-row"){const r=$("#mo-rows");if(r)r.insertAdjacentHTML("beforeend",moRow({}))}
   else if(act==="bp-na"){const id=a.dataset.id,sec=a.dataset.sec;const d=S.bps[id];if(!d)return;confirmBox(`Leave ${sec} out of Best Practices for ${bname(id)}? It will show as N/A until someone changes it.`,"Leave out",()=>save("bps",id,{sections:Object.assign({},d.sections,{[sec]:"N/A"})},bname(id)+" BP "+sec))}
   else if(act==="whomore"){const tb=a.closest(".tw");tb.classList.add("all");a.remove()}
   else if(act==="campview"){campView=a.dataset.v;render()}

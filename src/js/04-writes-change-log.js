@@ -6,7 +6,7 @@ async function save(c,id,patch,label){
   if(!db||!canWrite){toast("You can view this tracker but not change it.");return}
   const cur=S[c][id];if(c==="brands"&&patch.stage&&cur&&patch.stage!==cur.stage)patch=Object.assign({},patch,{stage_since:isoToday()});
   const old={};for(const k of Object.keys(patch))old[k]=cur?cur[k]:undefined;
-  S[c][id]=Object.assign({},cur||{},patch);render();
+  S[c][id]=Object.assign({},cur||{},patch);render();notifySave(c,id,cur,patch);
   const body=Object.assign({},patch,{updated_at:Date.now(),updated_by:uid||""});
   return chain(c+"/"+id,()=>(cur?db.doc(COLL[c]+"/"+id).update(body):db.doc(COLL[c]+"/"+id).set(Object.assign({},S[c][id],body))))
     .then(()=>{toast("Saved");addLog(c,id,patch,old,label)})
@@ -17,7 +17,7 @@ async function create(c,id,body,label){
   const ref=id?db.doc(COLL[c]+"/"+id):db.collection(COLL[c]).doc();
   const full=Object.assign({},body,{created_at:Date.now(),updated_at:Date.now(),updated_by:uid||""});
   S[c][ref.id]=full;render();
-  try{await ref.set(full);addLog(c,ref.id,{created:label||"new"},{}, label);toast("Added");return ref.id}
+  try{await ref.set(full);addLog(c,ref.id,{created:label||"new"},{}, label);notifyCreate(c,ref.id,full);toast("Added");return ref.id}
   catch(e){delete S[c][ref.id];render();if(!refused(e))toast(e&&e.code==="quota_exceeded"?"The tracker is full. Ask an admin to archive old rows.":"Not added. Try again.");return null}
 }
 async function remove(c,id,label){

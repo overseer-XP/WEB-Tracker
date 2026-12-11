@@ -47,6 +47,7 @@ function openDrawer(kind,id,extra,refresh){
      <h4 class="dh">Dates</h4><div class="sg3">${field("Target sign",inp("target_sign",s.target_sign,"date"))+field("Draft due",inp("draft_due",s.draft_due,"date"))+field("Start date",inp("start_date",s.start_date,"date"))}</div>
      <h4 class="dh">Team</h4><div class="sg3">${field("Batch",inp("batch",s.batch))}<div class="sgspan2">${field("Support team",inp("support",(s.support||[]).join(", ")),1,"Names separated by commas")}</div></div>
      <h4 class="dh">Growth forecast</h4><div class="sg3">${field("GF status",inp("gf_status",s.gf_status),0,"V1 completed, WIP, Pending")+field("GF updated",`<select name="gf_updated" id="d-gf_updated">${opts(["No","Yes"],s.gf_updated?"Yes":"No",false)}</select>`)}</div>
+     <h4 class="dh">Meetings</h4>${meetBlock(id)}
      <h4 class="dh">Blocker</h4>${field("Blocker or dependency",area("blocker",s.blocker),1)}`;
     const right=`<h4 class="dh">Documents</h4><div class="sg2">${SOW_DOCS().map((k,i)=>field(k,`<input name="doc_${i}" id="d-doc_${i}" type="url" value="${esc(sowDocs(id)[k]||"")}" placeholder="https://...">`)).join("")}</div>
      ${field("Other documents",area("docs_extra",(s.docs_extra||[]).map(x=>x.label+" | "+x.url).join("\n")),1,"One per line: name | link. Links only.")}

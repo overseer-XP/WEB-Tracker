@@ -1,5 +1,6 @@
 /* ---------- events ---------- */
 document.addEventListener("click",e=>{
+  if(bellOpen&&!e.target.closest("#bellp")&&!e.target.closest(".bellb")){bellOpen=false;renderBell();const bb=$(".bellb");if(bb)bb.setAttribute("aria-expanded","false")}
   if(pop&&!e.target.closest("#pop")&&!e.target.closest("[data-act=bpdot]"))closePop();
   const a=e.target.closest("[data-act]");if(!a)return;const act=a.dataset.act;
   if(a.tagName==="SELECT"||a.tagName==="INPUT")return;
@@ -154,6 +155,16 @@ document.addEventListener("click",e=>{
       <div class="f"><label for="o-location">Location</label><input id="o-location" name="location" value="${esc(p.location||"")}" ${dis}></div>${yn("leadership","Leadership page")}${yn("escalate","Can escalate")}${yn("log","Change log")}`,ed?"Save":"Close",
       v=>{if(!ed)return;orgMove(n,{full_name:v.full_name,title:v.title,team:v.team,reports_to:v.reports_to,location:v.location,leadership:v.leadership==="Yes",escalate:v.escalate==="Yes",log:v.log==="Yes"},n+": details")})}
   else if(act==="ai-apply"){if(accImport)applyAccessImport()}
+  else if(act==="bell"){bellOpen=!bellOpen;a.setAttribute("aria-expanded",String(bellOpen));renderBell()}
+  else if(act==="nt-f"){bellF=a.dataset.v;renderBell()}
+  else if(act==="nt-read"){ntRead(a.dataset.id);renderBell();render()}
+  else if(act==="nt-all"){for(const n of myNotifs())if(!n.read)ntRead(n._id);renderBell();render()}
+  else if(act==="nt-open"){ntOpen(a.dataset.id)}
+  else if(act==="mt-edit"){meetEdit(a.dataset.id,a.dataset.m||"")}
+  else if(act==="mt-done"){meetOutcome(a.dataset.id,a.dataset.m)}
+  else if(act==="mt-out"){meetView(a.dataset.id,a.dataset.m)}
+  else if(act==="mt-del"){const bid=a.dataset.id,mid=a.dataset.m;const mt=meetsOf(bid).find(x=>x.id===mid);if(!mt)return;confirmBox(`Remove the meeting "${mt.title}"? The change log keeps a record.`,"Remove",()=>meetSave(bid,meetsOf(bid).filter(x=>x.id!==mid),"Meeting removed: "+mt.title))}
+  else if(act==="mo-row"){const r=$("#mo-rows");if(r)r.insertAdjacentHTML("beforeend",moRow({}))}
   else if(act==="bp-na"){const id=a.dataset.id,sec=a.dataset.sec;const d=S.bps[id];if(!d)return;confirmBox(`Leave ${sec} out of Best Practices for ${bname(id)}? It will show as N/A until someone changes it.`,"Leave out",()=>save("bps",id,{sections:Object.assign({},d.sections,{[sec]:"N/A"})},bname(id)+" BP "+sec))}
   else if(act==="whomore"){const tb=a.closest(".tw");tb.classList.add("all");a.remove()}
   else if(act==="campview"){campView=a.dataset.v;render()}
