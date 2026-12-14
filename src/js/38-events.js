@@ -260,7 +260,7 @@ document.addEventListener("change",e=>{
   if(act==="kbdone"){kbFilter.done=t.checked;render();return}
   if(act==="review-day"){const v=+t.value;if(S.config.leadership)save("config","leadership",{review_day:v},"Review day");else create("config","leadership",{review_day:v},"Review day");return}
   if(act==="ck"){const id=drawerCtx&&drawerCtx.id;const tk=S.tasks[id];if(!tk)return;const cl=(tk.checklist||[]).map(x=>Object.assign({},x));const x=cl[+t.dataset.i];if(!x)return;x.done=t.checked;save("tasks",id,{checklist:cl},tk.title+" checklist");return}
-  if(act==="who"||act==="iam"){selfMe=t.value;me=selfMe;ls.set("vt-me",selfMe);if(db&&uid)db.doc("data/users/"+uid+"/profile").set({person:selfMe}).catch(()=>{});render();return}
+  if(act==="who"||act==="iam"){if(!canPick())return;selfMe=t.value;me=selfMe;ls.set("vt-me",selfMe);if(db&&uid)db.doc("data/users/"+uid+"/profile").set({person:selfMe}).catch(()=>{});render();return}
   if(act==="viewas"){if(!realEdit)return;ls.set("vt-viewas",t.value);render();return}
   if(act==="roleprev"){if(!realEdit)return;ls.set("vt-roleprev",t.value);applyRolePreview();closeDrawer();render();toast(t.value?"Showing VALFLO as a "+(t.value==="view"?"view-only":"member")+" sees it":"Back to admin");return}
   if(act==="status"){const kind=t.dataset.kind,id=t.dataset.id,v=t.value;

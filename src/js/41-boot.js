@@ -11,7 +11,7 @@ parseHash();
   if(uid){try{const p=await db.doc("data/users/"+uid+"/profile").get();if(p.exists&&p.data().person){me=p.data().person;selfMe=me}}catch(e){}}
   const sub=(k,c)=>db.collection(c).onSnapshot(snap=>{const o={};snap.docs.forEach(d=>{if(d.exists)o[d.id]=Object.assign({},d.data())});
     if(k==="tasks"){const a={};for(const[i,t]of Object.entries(o))if(t.archived){a[i]=t;delete o[i]}S.tarch=a}S[k]=o;ready[k]=true;epoch++;
-    if(k==="config"&&!me&&U){U.me().then(v=>{if(!me&&v&&v.name){const first=v.name.split(" ")[0].toLowerCase();const hit=activePeople().find(p=>p.toLowerCase()===first);if(hit){me=hit;selfMe=hit;render()}}}).catch(()=>{})}
+    if(k==="config"&&U&&!idTried){U.me().then(v=>{idTried=true;const hit=matchPerson(v&&v.name);if(hit){idLock=true;selfMe=hit;me=realEdit&&ls.get("vt-viewas")?ls.get("vt-viewas"):hit;try{ls.set("vt-me",hit)}catch(e){}}else{idMiss=(v&&v.name)||"";if(!realEdit){me="";selfMe=""}}render()}).catch(()=>{idTried=true})}
     scheduleRender()},err=>{if(err&&err.code!=="revoked")toast("Live updates paused. Reload the page.")});
   for(const[k,c]of Object.entries(COLL))sub(k,c);
   db.collection("log").orderBy("date","desc").limit(30).onSnapshot(snap=>{const o={};snap.docs.forEach(d=>{if(d.exists)o[d.id]=d.data()});S.log=o;if(route.v==="changes")render()},()=>{});

@@ -4,7 +4,7 @@ const S={tarch:{},notifs:{},esc:{},camps:{},brands:{},tasks:{},access:{},sow:{},
 const ready={};
 let db=null,U=null,uid=null,canEdit=false,canWrite=true,dl=null;
 let me="";               // the person shown (an admin may view as someone else)
-let selfMe="",realEdit=false,realWrite=true; // who this viewer really is, and their real rights
+let selfMe="",realEdit=false,realWrite=true,idLock=false,idTried=false,idMiss=""; // who this viewer really is, and their real rights
 let simple=null;          // null until we know the role
 let route={v:"",id:""};let campSel={bid:"",id:""};
 let brandTab="home",drawerCtx=null;

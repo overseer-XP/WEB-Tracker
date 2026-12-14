@@ -72,7 +72,7 @@ function renderTop(){
    ${bellBtn()}<button class="tclk" data-act="clock" aria-expanded="false" title="World clock"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 5.5V10l3 2"/></svg><span id="clkme">${esc(tzNow().tl+" "+tzNow().tz)}</span></button>
    <button class="tmore" data-act="tmore" aria-expanded="false" aria-controls="tctl" aria-label="View settings: detail, your name, colours"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="10" r="1.8"/><circle cx="10" cy="10" r="1.8"/><circle cx="16" cy="10" r="1.8"/></svg></button>
    <div class="tctl" id="tctl">${["mine","sow"].includes(viewNow())?"":`<div class="seg" role="group" aria-label="Detail"><button data-act="simple" data-v="1" class="${simple?"on":""}" title="Fewer columns and fields">Simple</button><button data-act="simple" data-v="0" class="${simple?"":"on"}" title="Every column and field">Full</button></div>`}
-   ${!selfMe&&ready.config?`<label class="who iamtop">Which one is you? <select data-act="iam"><option value="">Pick your name</option>${ppl.map(p=>`<option>${esc(p)}</option>`).join("")}</select></label>`:""}
+   ${!selfMe&&ready.config&&canPick()?`<label class="who iamtop">Which one is you? <select data-act="iam"><option value="">Pick your name</option>${ppl.map(p=>`<option>${esc(p)}</option>`).join("")}</select></label>`:""}
    ${realEdit?`<span class="admbox" role="group" aria-label="Admin preview"><b>Admin</b><label>View as <select data-act="viewas" aria-label="View as"><option value="">Myself${selfMe?" ("+esc(selfMe)+")":""}</option>${ppl.map(p=>`<option ${p===ls.get("vt-viewas")?"selected":""}>${esc(p)}</option>`).join("")}</select></label><label>Role <select data-act="roleprev" aria-label="Role preview">${[["","Admin"],["member","Member"],["view","View only"]].map(([v,l])=>`<option value="${v}" ${(ls.get("vt-roleprev")||"")===v?"selected":""}>${l}</option>`).join("")}</select></label></span>`:""}
    <div class="seg" role="group" aria-label="Colours"><button data-act="theme" data-v="light" class="${theme==="light"?"on":""}">Light</button><button data-act="theme" data-v="dark" class="${theme==="dark"?"on":""}">Dark</button></div>
 </div>${window.__signOut?`<button class="btn sm" data-act="signout">Sign out</button>`:""}`;
@@ -85,7 +85,12 @@ const pageRule=(grp,k)=>{const c=(S.config.pages||{})[grp]||{};const d=grp==="me
 function pageOn(grp,k){const r=pageRule(grp,k);if(canEdit)return true;if(r==="everyone")return true;if(r==="leaders")return isLeader(me);return false}
 const pageOffTag=(grp,k)=>{const r=pageRule(grp,k);return canEdit&&r!=="everyone"&&!(grp==="menu"&&k==="leadership"&&r==="leaders")?`<span class="pgoff">${r==="off"?"Off":r==="admins"?"Admins":"Leaders"}</span>`:""};
 const viewNow=()=>{let v=route.v;if(!v)v=isLeader(me)?"leadership":canEdit?"overview":"mine";return v};
-function iamCard(){return`<div class="iam"><b>Which one is you?</b><span>Pick your name once. VALFLO remembers it for this account.</span><select data-act="iam" aria-label="Your name"><option value="">Pick your name</option>${activePeople().map(p=>`<option>${esc(p)}</option>`).join("")}</select></div>`}
+function matchPerson(name){if(!name)return"";const n=String(name).trim().toLowerCase();const ps=people().filter(p=>p.active!==false&&p.name);
+  const hit=ps.find(p=>p.name.toLowerCase()===n||String(p.full_name||"").toLowerCase()===n||(p.aliases||[]).some(a=>String(a).toLowerCase()===n));if(hit)return hit.name;
+  const f=n.split(/[\s@._-]+/)[0];const h2=ps.find(p=>p.name.toLowerCase()===f||(p.aliases||[]).some(a=>String(a).toLowerCase()===f));return h2?h2.name:""}
+const canPick=()=>!idLock&&(realEdit||!idTried);
+const idNote=()=>`<div class="iam"><b>Your login is not linked to a name yet.</b><span>${idMiss?esc(idMiss)+" is":"You are"} not in People, so VALFLO cannot show your work. Ask an admin to add you in Org structure.</span></div>`;
+function iamCard(){if(!canPick())return idNote();return`<div class="iam"><b>Which one is you?</b><span>Pick your name once. VALFLO remembers it for this account.</span><select data-act="iam" aria-label="Your name"><option value="">Pick your name</option>${activePeople().map(p=>`<option>${esc(p)}</option>`).join("")}</select></div>`}
 function renderMain(){
   const m=$("#main");
   // a brand page can carry the brand's own colours (set in Edit details)
