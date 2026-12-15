@@ -1389,6 +1389,13 @@ main[data-page=sow] table.sowl th:nth-child(1){width:21%!important}main[data-pag
 .tsht td{vertical-align:top}.tshd{display:flex;gap:8px;flex-wrap:wrap;font-size:12.5px;line-height:1.5}.tshd span{color:var(--muted);min-width:90px}.tshd s{color:var(--muted)}
 .tshbar{position:sticky;bottom:-1px;background:var(--panel);padding:12px 0;margin-top:12px;border-top:1px solid var(--line2);box-shadow:0 24px 0 var(--panel)}
 @media (max-width:900px){.tshsteps{grid-template-columns:1fr}}
+.kdcol header{padding:8px 10px 4px}.kdhd{all:unset;display:flex;align-items:center;gap:8px;cursor:pointer;width:100%;font:inherit}.kdhd b{font-size:14px}.kdchev{margin-left:auto;color:var(--muted)}
+.kdcol.shut{flex-basis:220px!important}.kdsh{display:flex;flex-direction:column;gap:6px;padding:4px 12px 12px;font-size:13px}.kdsh .faint{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.kdsh .btn{align-self:flex-start}
+.kdbar{display:flex;gap:6px;padding:0 8px 6px}.kdbar .kbq{flex:1;min-width:0}.kdbar select{width:96px}
+.kdc{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:start;opacity:.92}.kdc .kdt{font-size:13.5px;color:var(--muted);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--muted) 45%,transparent)}
+.kdtick{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--ok);color:#fff;font-size:10px;margin-right:6px;text-decoration:none;vertical-align:1px}
+.kdm{grid-column:1;font-size:12px;color:var(--muted)}.kdm b{color:var(--ink);font-weight:600}.kdre{grid-column:2;grid-row:1/3;align-self:center;font-size:12px;padding:3px 8px;border-radius:7px;border:1px solid var(--line2);background:var(--panel);color:var(--ink);cursor:pointer;opacity:0;transition:opacity .12s}
+.kdc:hover .kdre,.kdc:focus-within .kdre,.kdc:focus .kdre{opacity:1}@media (hover:none){.kdre{opacity:1}}.kdmore{font-size:12px;padding:0 12px 10px}
 </style>
 
 <div class="app">
@@ -1524,7 +1531,7 @@ function chain(k,fn){wq[k]=(wq[k]||Promise.resolve()).then(fn,fn);return wq[k]}
 function refused(e){if(e&&e.code==="invalid_argument"){canWrite=false;toast("You can view this tracker but not change it.");render();return true}return false}
 async function save(c,id,patch,label){
   if(!db||!canWrite){toast("You can view this tracker but not change it.");return}
-  const cur=S[c][id];if(c==="brands"&&patch.stage&&cur&&patch.stage!==cur.stage)patch=Object.assign({},patch,{stage_since:isoToday()});
+  const cur=S[c][id];if(c==="tasks"&&cur&&"status"in patch&&patch.status!==cur.status){if(patch.status===DONE)patch=Object.assign({},patch,{done_at:Date.now(),done_by:me||"",done_prev:cur.status||""});else if(cur.status===DONE)patch=Object.assign({},patch,{done_at:null,done_by:null})}if(c==="brands"&&patch.stage&&cur&&patch.stage!==cur.stage)patch=Object.assign({},patch,{stage_since:isoToday()});
   const old={};for(const k of Object.keys(patch))old[k]=cur?cur[k]:undefined;
   S[c][id]=Object.assign({},cur||{},patch);render();notifySave(c,id,cur,patch);
   const body=Object.assign({},patch,{updated_at:Date.now(),updated_by:uid||""});
@@ -1714,7 +1721,7 @@ function vMine(){
     <label class="tl">Sort by <select data-act="msort" id="m-sort">${MINE_SORTS.map(([k,l])=>`<option value="${k}" ${mineSort===k?"selected":""}>${l}</option>`).join("")}</select></label>
     ${mf?`<button class="lchip on" data-act="mst" data-v="${esc(window.__mst)}" title="Show all cards">Showing: ${esc(window.__mst)} ×</button>`:""}<label class="tl">Vertical <select data-act="mvertsel" id="m-vert"><option value="">All</option>${VERTS().map(v=>`<option ${mineVert===v?"selected":""}>${esc(v)}</option>`).join("")}</select></label></div>`;
   if(!list.length)return h+`<div class="tw"><div class="empty">${mineVert?`Nothing open for ${esc(me)} in ${esc(mineVert)} here.`:mineTab==="onboarding"?`No onboarding work for ${esc(me)} right now.`:mineTab==="live"?`No work on onboarded brands for ${esc(me)} right now.`:`Nothing open for ${esc(me)}. When a task or step is assigned to you it shows here.`}</div></div>`;
-  return h+mineBoard(list.slice().sort(mineCmp(mineSort)),mineCols)}
+  return h+mineBoard(list.slice().sort(mineCmp(mineSort)),mineCols).replace(/<\/div>$/,doneCol("mine",myDone(),true)+"</div>")}
 /* My tasks is a board only. Columns by status, brand or team; cards inside a column follow the sort. */
 const MINE_COLS=[["status","By status"],["brand","By brand"],["team","By team"]];
 const MINE_SORTS=[["due","Deadline, soonest first"],["priority","Priority, Urgent to Low"],["brand","Brand A to Z"]];
@@ -2856,6 +2863,27 @@ function moveCard(id,listId,bid,cid){const t=S.tasks[id];if(!t)return;const list
   if(listOf(Object.assign({_id:id},t),lists)===l)return;
   if(!canChangeTask(t)){toast("Only the owner, the support team or a lead can move this card.");render();return}
   const p={list:l.id};if(l.team&&l.team!==depOf(t))p.department=l.team;save("tasks",id,p,t.title);taskNote(t,id,`Moved to ${l.name}`)}
+
+/* Done column: finished cards leave the board and collect here, newest first */
+let doneOpen={},doneQ={},doneWin={};
+const DONE_WIN=[["7","7 days"],["30","30 days"],["90","90 days"],["","All"]];
+const doneAt=t=>t.done_at||(typeof t.updated_at==="number"?t.updated_at:0)||0;
+function doneCard(t,showBrand){const at=doneAt(t);const exact=!!t.done_at;const d=at?new Date(at):null;
+  const when=d?d.toLocaleDateString("en-GB",{day:"numeric",month:"short"}):"";
+  return`<div class="kc kdc" data-act="open" data-kind="task" data-id="${esc(t._id)}" tabindex="0" role="button" aria-label="${esc(t.title)}, done">
+    <span class="kdt"><span class="kdtick" aria-hidden="true">✓</span>${esc(t.title)}</span>
+    <span class="kdm">${[showBrand&&t.brand?`<b>${esc(bname(t.brand))}</b>`:"",campOf(t)!==NOCAMP?esc(campName(campOf(t))):"",t.done_by?esc(t.done_by):"",t.approved_at?"Approved":"",at?(exact?"":"about ")+esc(when):"Date not recorded"].filter(Boolean).join(" · ")}</span>
+    ${canChangeTask(t)?`<button class="kdre" data-act="done-reopen" data-id="${esc(t._id)}">Reopen</button>`:""}</div>`}
+function doneCol(key,ts,showBrand){const all=ts.filter(t=>t.status===DONE).sort((a,b)=>doneAt(b)-doneAt(a));if(!all.length)return"";
+  const open=!!doneOpen[key]||kbFilter.st==="Done"&&key.startsWith("b:")||!!(focusItem&&focusItem.sel&&all.some(t=>focusItem.sel.includes('"'+t._id+'"')));const q=(doneQ[key]||"").toLowerCase();const win=doneWin[key]??"";
+  let rows=all;if(win){const cut=Date.now()-(+win)*864e5;rows=rows.filter(t=>doneAt(t)>=cut)}if(q)rows=rows.filter(t=>(t.title||"").toLowerCase().includes(q)||(showBrand&&bname(t.brand).toLowerCase().includes(q)));
+  const head=`<header><button class="kdhd" data-act="done-tog" data-k="${esc(key)}" aria-expanded="${open}"><b>Done</b><span class="kn">${all.length}</span><span class="kdchev" aria-hidden="true">${open?"▾":"▸"}</span></button></header>`;
+  if(!open)return`<section class="kcol kdcol shut" aria-label="Done, ${all.length} cards" style="--tc:var(--ok);--ct:var(--ok)">${head}<div class="kdsh"><span>${all.length} finished card${all.length>1?"s":""}</span><span class="faint">Newest: ${esc(all[0].title)}</span><button class="btn sm" data-act="done-tog" data-k="${esc(key)}">Show done cards</button></div></section>`;
+  return`<section class="kcol kdcol" aria-label="Done, ${all.length} cards" style="--tc:var(--ok);--ct:var(--ok)">${head}
+   <div class="kdbar"><input type="search" class="kbq" placeholder="Find" value="${esc(doneQ[key]||"")}" data-act="done-q" data-k="${esc(key)}" aria-label="Find a done card"><select data-act="done-win" data-k="${esc(key)}" aria-label="Finished in">${DONE_WIN.map(([v,l])=>`<option value="${v}" ${win===v?"selected":""}>${esc(l)}</option>`).join("")}</select></div>
+   <div class="kcards">${rows.map(t=>doneCard(t,showBrand)).join("")||`<span class="kempty">Nothing finished in this window</span>`}</div>
+   ${rows.length<all.length?`<div class="kdmore faint">${all.length-rows.length} older card${all.length-rows.length>1?"s":""}. Pick "All" to see them.</div>`:""}</section>`}
+function myDone(){if(!me)return[];return withId(S.tasks).filter(t=>t.title&&t.status===DONE&&(isPerson(t.owner,me)||(t.support||[]).some(x=>isPerson(x,me))||["lead","qa","approver"].some(k=>isPerson(t[k],me))))}
 function listBoard(bid,cid,ts){
   const lists=boardLists(bid,cid,ts);const f=kbFilter;let rows=ts;
   if(f.q){const q=f.q.toLowerCase();rows=rows.filter(t=>(t.title||"").toLowerCase().includes(q))}
@@ -2863,17 +2891,17 @@ function listBoard(bid,cid,ts){
   if(f.who)rows=rows.filter(t=>isPerson(t.owner,f.who)||(t.support||[]).some(x=>isPerson(x,f.who)));
   if(f.due==="week")rows=rows.filter(t=>{const d=parseD(t.deadline);return d&&t.status!=="Complete"&&(d-today())/DAY<=7});
   if(f.due==="none")rows=rows.filter(t=>!t.deadline&&t.status!=="Complete");
-  const nDone=rows.filter(t=>t.status==="Complete").length;if(!f.done)rows=rows.filter(t=>t.status!=="Complete");
+  const doneRows=rows;rows=rows.filter(t=>t.status!=="Complete");
   const ppl=[...new Set(ts.flatMap(t=>[t.owner].concat(t.support||[])).filter(Boolean))].sort();const camp=cid&&cid!==NOCAMP?cid:"";
   let h=`<div class="kbbar"><input class="kbq" id="kb-q" type="search" placeholder="Find a card" value="${esc(f.q||"")}" aria-label="Find a card">${f.st?`<button class="lchip on" data-act="kbst-clear" title="Clear">${esc(f.st)} ×</button>`:""}<label class="tl">Person <select data-act="kbf" data-k="who"><option value="">Everyone</option>${ppl.map(p=>`<option ${f.who===p?"selected":""}>${esc(p)}</option>`).join("")}</select></label>
    <label class="tl">Due <select data-act="kbf" data-k="due"><option value="">Any time</option><option value="week" ${f.due==="week"?"selected":""}>Late or due this week</option><option value="none" ${f.due==="none"?"selected":""}>No due date</option></select></label>
-   <label class="tl"><input type="checkbox" data-act="kbdone" ${f.done?"checked":""}> Show done cards (${nDone})</label>
    ${f.who||f.due||f.q||f.st?`<button class="btn sm quiet" data-act="kbf-clear">Clear filters</button>`:""}<span class="grow"></span><span class="faint" style="font-size:12.5px">${canWrite?"Drag cards between lists. Click a list name to rename it. Click a card to open it.":"Click a card to open it."}</span></div><div class="kb" role="list">`;
   for(const l of lists){const col=rows.filter(t=>listOf(t,lists)===l).sort(byUrgency);const open=col.filter(t=>t.status!=="Complete").length;const all=ts.filter(t=>listOf(t,lists)===l).length;
     h+=`<section class="kcol" role="listitem" aria-label="${esc(l.name)}, ${col.length} cards" style="--tc:${l.team?teamColor(l.team):"var(--accent)"}"><header>${canWrite?`<button class="kname" data-act="kl-rename" data-l="${esc(l.id)}" data-id="${esc(bid)}" data-camp="${esc(cid||"")}" title="${esc(l.name)}: click to rename">${esc(l.name)}</button>`:`<b class="kname">${esc(l.name)}</b>`}<span class="kn">${open}</span>
      ${canWrite&&!all?`<button class="btn sm quiet" data-act="kl-del" data-l="${esc(l.id)}" data-id="${esc(bid)}" data-camp="${esc(cid||"")}" aria-label="Delete empty list ${esc(l.name)}">Delete</button>`:""}</header>
      <div class="kcards" data-list="${esc(l.id)}" data-id="${esc(bid)}" data-camp="${esc(cid||"")}">${col.map(t=>kbCard(t,false,l.team===depOf(t))).join("")||`<span class="kempty">No cards</span>`}</div>
      ${canWrite?`<button class="kadd" data-act="kb-add" data-l="${esc(l.id)}" data-id="${esc(bid)}" data-camp="${esc(camp)}" data-dep="${esc(l.team||"")}">+ Add a card</button>`:""}</section>`}
+  h+=doneCol("b:"+bid+":"+(cid||""),doneRows,false);
   if(canWrite)h+=`<button class="kcol knew" data-act="kl-add" data-id="${esc(bid)}" data-camp="${esc(cid||"")}">+ Add another list</button>`;
   else if(!lists.length)h+=`<div class="empty">No cards yet.</div>`;
   return h+`</div>`}
@@ -3474,6 +3502,9 @@ document.addEventListener("click",e=>{
     formBox("Ask "+b.lead+" about "+b.name,`<div class="f"><label for="n-q">Question</label><textarea id="n-q" name="q" required></textarea><span class="hint">Posts on the brand's Updates and reaches ${esc(b.lead)} in My tasks</span></div>`,"Send",
       v=>{if(!v.q){toast("Write the question.");return false}create("comments",null,{brand:b.id,text:"@"+b.lead+" "+v.q,by:me,at:Date.now(),mentions:[b.lead]},"Question to "+b.lead)})}
   else if(act==="go-camp"){const c=S.camps[a.dataset.id];if(!c)return;brandTab="tasks";go(campHash(c.brand,a.dataset.id))}
+  else if(act==="done-tog"){const k=a.dataset.k;doneOpen[k]=!doneOpen[k];render()}
+  else if(act==="done-reopen"){e.stopPropagation();const id=a.dataset.id,tk=S.tasks[id];if(!tk)return;if(!canChangeTask(tk)){toast("Only the owner, the support team or a lead can reopen this card.");return}
+    const sts=L("task_status").filter(s=>s!==DONE);const prev=sts.includes(tk.done_prev)?tk.done_prev:(sts[0]||"Not Started");save("tasks",id,{status:prev},"Reopened "+tk.title);taskNote(tk,id,"Reopened, back to "+prev)}
   else if(act==="kbf-clear"){kbFilter=Object.assign(kbFilter,{who:"",due:"",q:"",st:""});render()}
   else if(act==="kbst-clear"){kbFilter.st="";render()}
   else if(act==="sow-fold"){sowFold[a.dataset.v]=a.dataset.c;ls.set("vt-sowfold",JSON.stringify(sowFold));render()}
@@ -3627,7 +3658,7 @@ document.addEventListener("change",e=>{
   if(act==="sa-phname"){const v=t.value.trim(),ph=t.dataset.ph;if(!v)return;saEdit(d=>{const p=d.phases.find(y=>y.code===ph);if(p)p.name=v;for(const x of Object.values(d.steps))if(x.phase===ph)x.phase_name=v});return}
   if(act==="kbf"){kbFilter[t.dataset.k]=t.value;render();return}
   if(act==="mem-add"&&t.value){const id=drawerCtx&&drawerCtx.id;const tk=S.tasks[id];const p=t.value;t.value="";if(!tk||(tk.support||[]).includes(p))return;save("tasks",id,{support:(tk.support||[]).concat([p])},tk.title+" members");taskNote(tk,id,"Added "+p);return}
-  if(act==="kbdone"){kbFilter.done=t.checked;render();return}
+  if(act==="done-win"){doneWin[t.dataset.k]=t.value;render();return}
   if(act==="review-day"){const v=+t.value;if(S.config.leadership)save("config","leadership",{review_day:v},"Review day");else create("config","leadership",{review_day:v},"Review day");return}
   if(act==="ck"){const id=drawerCtx&&drawerCtx.id;const tk=S.tasks[id];if(!tk)return;const cl=(tk.checklist||[]).map(x=>Object.assign({},x));const x=cl[+t.dataset.i];if(!x)return;x.done=t.checked;save("tasks",id,{checklist:cl},tk.title+" checklist");return}
   if(act==="who"||act==="iam"){if(!canPick())return;selfMe=t.value;me=selfMe;ls.set("vt-me",selfMe);if(db&&uid)db.doc("data/users/"+uid+"/profile").set({person:selfMe}).catch(()=>{});render();return}
@@ -3697,7 +3728,7 @@ let logT=0;
 let tqT=0;
 document.addEventListener("input",e=>{if(e.target.classList&&e.target.classList.contains("tfind")){const k=e.target.dataset.k;tq[k]=e.target.value;if(pager[k])pager[k].page=1;clearTimeout(tqT);tqT=setTimeout(()=>{const m=$("#main");if(!m)return;renderMain();const n=document.getElementById("tq-"+k);if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}},200);return}
   if(e.target.id==="log-q"){logQ=e.target.value;clearTimeout(logT);logT=setTimeout(()=>{const m=$("#main");if(route.v!=="settings"||setTab!=="changes"||!m)return;m.innerHTML=vSettings();const n=$("#log-q");if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}},200);return}
-if(e.target.form&&e.target.form.id==="dform"&&e.target.name)drawerDirty[e.target.name]=e.target.value;if(e.target.id==="q"){searchQ=e.target.value;renderSearch()}if(e.target.id==="kb-q"){kbFilter.q=e.target.value;const q=kbFilter.q.trim().toLowerCase();document.querySelectorAll("main .kc").forEach(c=>c.hidden=!!q&&!(c.querySelector(".kt")||c).innerText.toLowerCase().includes(q))}if(e.target.id==="acc-find"){const q=e.target.value.trim().toLowerCase();document.querySelectorAll(".accb").forEach(b=>b.hidden=!!q&&!b.dataset.n.includes(q))}});
+if(e.target.form&&e.target.form.id==="dform"&&e.target.name)drawerDirty[e.target.name]=e.target.value;if(e.target.id==="q"){searchQ=e.target.value;renderSearch()}if(e.target.dataset&&e.target.dataset.act==="done-q"){doneQ[e.target.dataset.k]=e.target.value;const q=e.target.value.trim().toLowerCase();const col=e.target.closest(".kdcol");if(col)col.querySelectorAll(".kdc").forEach(c=>c.hidden=!!q&&!c.innerText.toLowerCase().includes(q))}if(e.target.id==="kb-q"){kbFilter.q=e.target.value;const q=kbFilter.q.trim().toLowerCase();document.querySelectorAll("main .kc").forEach(c=>c.hidden=!!q&&!(c.querySelector(".kt")||c).innerText.toLowerCase().includes(q))}if(e.target.id==="acc-find"){const q=e.target.value.trim().toLowerCase();document.querySelectorAll(".accb").forEach(b=>b.hidden=!!q&&!b.dataset.n.includes(q))}});
 document.addEventListener("focusout",e=>{if(e.target.id==="q")setTimeout(()=>{if(!$(".search")||!$(".search").contains(document.activeElement)){const b=$("#sres");if(b)b.hidden=true;renderTop()}},150)});
 document.addEventListener("keydown",e=>{if(e.key==="/"&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||"")){const q=$("#q");if(q){e.preventDefault();q.focus()}}
   if(e.target.id==="q"&&e.key==="Enter"){const first=$("#sres .sr-row");if(first)first.click()}

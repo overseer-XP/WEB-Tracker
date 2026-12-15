@@ -4,7 +4,7 @@ function chain(k,fn){wq[k]=(wq[k]||Promise.resolve()).then(fn,fn);return wq[k]}
 function refused(e){if(e&&e.code==="invalid_argument"){canWrite=false;toast("You can view this tracker but not change it.");render();return true}return false}
 async function save(c,id,patch,label){
   if(!db||!canWrite){toast("You can view this tracker but not change it.");return}
-  const cur=S[c][id];if(c==="brands"&&patch.stage&&cur&&patch.stage!==cur.stage)patch=Object.assign({},patch,{stage_since:isoToday()});
+  const cur=S[c][id];if(c==="tasks"&&cur&&"status"in patch&&patch.status!==cur.status){if(patch.status===DONE)patch=Object.assign({},patch,{done_at:Date.now(),done_by:me||"",done_prev:cur.status||""});else if(cur.status===DONE)patch=Object.assign({},patch,{done_at:null,done_by:null})}if(c==="brands"&&patch.stage&&cur&&patch.stage!==cur.stage)patch=Object.assign({},patch,{stage_since:isoToday()});
   const old={};for(const k of Object.keys(patch))old[k]=cur?cur[k]:undefined;
   S[c][id]=Object.assign({},cur||{},patch);render();notifySave(c,id,cur,patch);
   const body=Object.assign({},patch,{updated_at:Date.now(),updated_by:uid||""});

@@ -104,6 +104,9 @@ document.addEventListener("click",e=>{
     formBox("Ask "+b.lead+" about "+b.name,`<div class="f"><label for="n-q">Question</label><textarea id="n-q" name="q" required></textarea><span class="hint">Posts on the brand's Updates and reaches ${esc(b.lead)} in My tasks</span></div>`,"Send",
       v=>{if(!v.q){toast("Write the question.");return false}create("comments",null,{brand:b.id,text:"@"+b.lead+" "+v.q,by:me,at:Date.now(),mentions:[b.lead]},"Question to "+b.lead)})}
   else if(act==="go-camp"){const c=S.camps[a.dataset.id];if(!c)return;brandTab="tasks";go(campHash(c.brand,a.dataset.id))}
+  else if(act==="done-tog"){const k=a.dataset.k;doneOpen[k]=!doneOpen[k];render()}
+  else if(act==="done-reopen"){e.stopPropagation();const id=a.dataset.id,tk=S.tasks[id];if(!tk)return;if(!canChangeTask(tk)){toast("Only the owner, the support team or a lead can reopen this card.");return}
+    const sts=L("task_status").filter(s=>s!==DONE);const prev=sts.includes(tk.done_prev)?tk.done_prev:(sts[0]||"Not Started");save("tasks",id,{status:prev},"Reopened "+tk.title);taskNote(tk,id,"Reopened, back to "+prev)}
   else if(act==="kbf-clear"){kbFilter=Object.assign(kbFilter,{who:"",due:"",q:"",st:""});render()}
   else if(act==="kbst-clear"){kbFilter.st="";render()}
   else if(act==="sow-fold"){sowFold[a.dataset.v]=a.dataset.c;ls.set("vt-sowfold",JSON.stringify(sowFold));render()}
@@ -257,7 +260,7 @@ document.addEventListener("change",e=>{
   if(act==="sa-phname"){const v=t.value.trim(),ph=t.dataset.ph;if(!v)return;saEdit(d=>{const p=d.phases.find(y=>y.code===ph);if(p)p.name=v;for(const x of Object.values(d.steps))if(x.phase===ph)x.phase_name=v});return}
   if(act==="kbf"){kbFilter[t.dataset.k]=t.value;render();return}
   if(act==="mem-add"&&t.value){const id=drawerCtx&&drawerCtx.id;const tk=S.tasks[id];const p=t.value;t.value="";if(!tk||(tk.support||[]).includes(p))return;save("tasks",id,{support:(tk.support||[]).concat([p])},tk.title+" members");taskNote(tk,id,"Added "+p);return}
-  if(act==="kbdone"){kbFilter.done=t.checked;render();return}
+  if(act==="done-win"){doneWin[t.dataset.k]=t.value;render();return}
   if(act==="review-day"){const v=+t.value;if(S.config.leadership)save("config","leadership",{review_day:v},"Review day");else create("config","leadership",{review_day:v},"Review day");return}
   if(act==="ck"){const id=drawerCtx&&drawerCtx.id;const tk=S.tasks[id];if(!tk)return;const cl=(tk.checklist||[]).map(x=>Object.assign({},x));const x=cl[+t.dataset.i];if(!x)return;x.done=t.checked;save("tasks",id,{checklist:cl},tk.title+" checklist");return}
   if(act==="who"||act==="iam"){if(!canPick())return;selfMe=t.value;me=selfMe;ls.set("vt-me",selfMe);if(db&&uid)db.doc("data/users/"+uid+"/profile").set({person:selfMe}).catch(()=>{});render();return}
@@ -327,7 +330,7 @@ let logT=0;
 let tqT=0;
 document.addEventListener("input",e=>{if(e.target.classList&&e.target.classList.contains("tfind")){const k=e.target.dataset.k;tq[k]=e.target.value;if(pager[k])pager[k].page=1;clearTimeout(tqT);tqT=setTimeout(()=>{const m=$("#main");if(!m)return;renderMain();const n=document.getElementById("tq-"+k);if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}},200);return}
   if(e.target.id==="log-q"){logQ=e.target.value;clearTimeout(logT);logT=setTimeout(()=>{const m=$("#main");if(route.v!=="settings"||setTab!=="changes"||!m)return;m.innerHTML=vSettings();const n=$("#log-q");if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}},200);return}
-if(e.target.form&&e.target.form.id==="dform"&&e.target.name)drawerDirty[e.target.name]=e.target.value;if(e.target.id==="q"){searchQ=e.target.value;renderSearch()}if(e.target.id==="kb-q"){kbFilter.q=e.target.value;const q=kbFilter.q.trim().toLowerCase();document.querySelectorAll("main .kc").forEach(c=>c.hidden=!!q&&!(c.querySelector(".kt")||c).innerText.toLowerCase().includes(q))}if(e.target.id==="acc-find"){const q=e.target.value.trim().toLowerCase();document.querySelectorAll(".accb").forEach(b=>b.hidden=!!q&&!b.dataset.n.includes(q))}});
+if(e.target.form&&e.target.form.id==="dform"&&e.target.name)drawerDirty[e.target.name]=e.target.value;if(e.target.id==="q"){searchQ=e.target.value;renderSearch()}if(e.target.dataset&&e.target.dataset.act==="done-q"){doneQ[e.target.dataset.k]=e.target.value;const q=e.target.value.trim().toLowerCase();const col=e.target.closest(".kdcol");if(col)col.querySelectorAll(".kdc").forEach(c=>c.hidden=!!q&&!c.innerText.toLowerCase().includes(q))}if(e.target.id==="kb-q"){kbFilter.q=e.target.value;const q=kbFilter.q.trim().toLowerCase();document.querySelectorAll("main .kc").forEach(c=>c.hidden=!!q&&!(c.querySelector(".kt")||c).innerText.toLowerCase().includes(q))}if(e.target.id==="acc-find"){const q=e.target.value.trim().toLowerCase();document.querySelectorAll(".accb").forEach(b=>b.hidden=!!q&&!b.dataset.n.includes(q))}});
 document.addEventListener("focusout",e=>{if(e.target.id==="q")setTimeout(()=>{if(!$(".search")||!$(".search").contains(document.activeElement)){const b=$("#sres");if(b)b.hidden=true;renderTop()}},150)});
 document.addEventListener("keydown",e=>{if(e.key==="/"&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||"")){const q=$("#q");if(q){e.preventDefault();q.focus()}}
   if(e.target.id==="q"&&e.key==="Enter"){const first=$("#sres .sr-row");if(first)first.click()}

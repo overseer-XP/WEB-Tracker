@@ -28,7 +28,7 @@ function vMine(){
     <label class="tl">Sort by <select data-act="msort" id="m-sort">${MINE_SORTS.map(([k,l])=>`<option value="${k}" ${mineSort===k?"selected":""}>${l}</option>`).join("")}</select></label>
     ${mf?`<button class="lchip on" data-act="mst" data-v="${esc(window.__mst)}" title="Show all cards">Showing: ${esc(window.__mst)} ×</button>`:""}<label class="tl">Vertical <select data-act="mvertsel" id="m-vert"><option value="">All</option>${VERTS().map(v=>`<option ${mineVert===v?"selected":""}>${esc(v)}</option>`).join("")}</select></label></div>`;
   if(!list.length)return h+`<div class="tw"><div class="empty">${mineVert?`Nothing open for ${esc(me)} in ${esc(mineVert)} here.`:mineTab==="onboarding"?`No onboarding work for ${esc(me)} right now.`:mineTab==="live"?`No work on onboarded brands for ${esc(me)} right now.`:`Nothing open for ${esc(me)}. When a task or step is assigned to you it shows here.`}</div></div>`;
-  return h+mineBoard(list.slice().sort(mineCmp(mineSort)),mineCols)}
+  return h+mineBoard(list.slice().sort(mineCmp(mineSort)),mineCols).replace(/<\/div>$/,doneCol("mine",myDone(),true)+"</div>")}
 /* My tasks is a board only. Columns by status, brand or team; cards inside a column follow the sort. */
 const MINE_COLS=[["status","By status"],["brand","By brand"],["team","By team"]];
 const MINE_SORTS=[["due","Deadline, soonest first"],["priority","Priority, Urgent to Low"],["brand","Brand A to Z"]];
